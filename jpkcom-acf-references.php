@@ -3,17 +3,17 @@
 Plugin Name: JPKCom ACF References
 Plugin URI: https://github.com/JPKCom/jpkcom-acf-references
 Description: Reference gallery with filter function plugin for ACF
-Version: 1.2.4
+Version: 1.2.5
 Author: Jean Pierre Kolb <jpk@jpkc.com>
 Author URI: https://www.jpkc.com/
 Contributors: JPKCom
 Tags: ACF, Fields, CPT, CTT, Taxonomy, Images
 Requires Plugins: advanced-custom-fields-pro, acf-quickedit-fields
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
 Network: true
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: jpkcom-acf-references
@@ -33,7 +33,7 @@ if ( ! defined( constant_name: 'WPINC' ) ) {
  * @since 1.0.0
  */
 if ( ! defined( 'JPKCOM_ACFREFERENCES_VERSION' ) ) {
-	define( 'JPKCOM_ACFREFERENCES_VERSION', '1.2.4' );
+	define( 'JPKCOM_ACFREFERENCES_VERSION', '1.2.5' );
 }
 
 if ( ! defined( 'JPKCOM_ACFREFERENCES_BASENAME' ) ) {
@@ -286,6 +286,23 @@ add_action( 'init', function(): void {
     }
 
 }, 5 );
+
+
+/**
+ * Rewrite rules on activation and deactivation
+ *
+ * The activation hook asks the next request to flush (on `init`, priority
+ * 999, once every post type and taxonomy above is registered); the
+ * deactivation hook unregisters them and flushes. Not overridable like the
+ * files above: this is the plugin's lifecycle, not its content.
+ *
+ * @since 1.2.5
+ */
+require_once JPKCOM_ACFREFERENCES_PLUGIN_PATH . 'includes/rewrite-lifecycle.php';
+
+add_action( 'init', 'jpkcom_acfreferences_apply_rewrite_flush', 999 );
+register_activation_hook( __FILE__, 'jpkcom_acfreferences_schedule_rewrite_flush' );
+register_deactivation_hook( __FILE__, 'jpkcom_acfreferences_deactivate_rewrites' );
 
 
 /**
