@@ -66,10 +66,20 @@ Search.appendIndex(
             "summary": "Wrap\u0020an\u0020empty\u0020map\u0020so\u0020it\u0020encodes\u0020as\u0020\u007B\u007D\u0020rather\u0020than\u0020\u005B\u005D.",
             "url": "namespaces/default.html#function_jpkcom_acf_references_ability_json_object"
         },                {
+            "fqsen": "\\jpkcom_acf_references_ability_capability_name\u0028\u0029",
+            "name": "jpkcom_acf_references_ability_capability_name",
+            "summary": "Capability\u0020required\u0020to\u0020run\u0020an\u0020ability,\u0020after\u0020the\u0020filter.",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_ability_capability_name"
+        },                {
             "fqsen": "\\jpkcom_acf_references_ability_capability\u0028\u0029",
             "name": "jpkcom_acf_references_ability_capability",
             "summary": "Capability\u0020required\u0020to\u0020run\u0020an\u0020ability.",
             "url": "namespaces/default.html#function_jpkcom_acf_references_ability_capability"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_ability_required_capabilities\u0028\u0029",
+            "name": "jpkcom_acf_references_ability_required_capabilities",
+            "summary": "Capabilities\u0020the\u0020ability\u0020declares\u0020as\u0020\u0060required_capabilities\u0060\u0020\u0028WordPress\u00207.2\u0029.",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_ability_required_capabilities"
         },                {
             "fqsen": "\\jpkcom_acf_references_ability_meta\u0028\u0029",
             "name": "jpkcom_acf_references_ability_meta",
@@ -540,6 +550,36 @@ Search.appendIndex(
             "name": "jpkcom_acf_references_get_reference_data",
             "summary": "Project\u0020one\u0020reference\u0020into\u0020plain\u0020data,\u0020or\u0020\u005B\u005D\u0020when\u0020it\u0020cannot\u0020be\u0020read.",
             "url": "namespaces/default.html#function_jpkcom_acf_references_get_reference_data"
+        },                {
+            "fqsen": "\\JPKCOM_ACFREFERENCES_FLUSH_OPTION",
+            "name": "JPKCOM_ACFREFERENCES_FLUSH_OPTION",
+            "summary": "Option\u0020that\u0020asks\u0020the\u0020next\u0020request\u0020to\u0020flush\u0020the\u0020rewrite\u0020rules",
+            "url": "namespaces/default.html#constant_JPKCOM_ACFREFERENCES_FLUSH_OPTION"
+        },                {
+            "fqsen": "\\jpkcom_acfreferences_rewrite_objects\u0028\u0029",
+            "name": "jpkcom_acfreferences_rewrite_objects",
+            "summary": "Post\u0020types\u0020and\u0020taxonomies\u0020this\u0020plugin\u0020registers",
+            "url": "namespaces/default.html#function_jpkcom_acfreferences_rewrite_objects"
+        },                {
+            "fqsen": "\\jpkcom_acfreferences_schedule_rewrite_flush\u0028\u0029",
+            "name": "jpkcom_acfreferences_schedule_rewrite_flush",
+            "summary": "Have\u0020the\u0020next\u0020request\u0020flush\u0020the\u0020rewrite\u0020rules\u0020\u0028activation\u0020hook\u0029",
+            "url": "namespaces/default.html#function_jpkcom_acfreferences_schedule_rewrite_flush"
+        },                {
+            "fqsen": "\\jpkcom_acfreferences_apply_rewrite_flush\u0028\u0029",
+            "name": "jpkcom_acfreferences_apply_rewrite_flush",
+            "summary": "Flush\u0020once\u0020when\u0020the\u0020activation\u0020asked\u0020for\u0020it\u0020\u0028\u0060init\u0060,\u0020priority\u0020999\u0029",
+            "url": "namespaces/default.html#function_jpkcom_acfreferences_apply_rewrite_flush"
+        },                {
+            "fqsen": "\\jpkcom_acfreferences_clear_rewrite_flush\u0028\u0029",
+            "name": "jpkcom_acfreferences_clear_rewrite_flush",
+            "summary": "Reset\u0020the\u0020flag\u0020once\u0020the\u0020rules\u0020are\u0020written\u0020\u0028\u0060wp_loaded\u0060,\u0020last\u0020priority\u0029",
+            "url": "namespaces/default.html#function_jpkcom_acfreferences_clear_rewrite_flush"
+        },                {
+            "fqsen": "\\jpkcom_acfreferences_deactivate_rewrites\u0028\u0029",
+            "name": "jpkcom_acfreferences_deactivate_rewrites",
+            "summary": "Take\u0020the\u0020plugin\u0027s\u0020post\u0020types\u0020and\u0020taxonomies\u0020out\u0020of\u0020the\u0020rules\u0020\u0028deactivation\u0020hook\u0029",
+            "url": "namespaces/default.html#function_jpkcom_acfreferences_deactivate_rewrites"
         },                {
             "fqsen": "\\jpkcom_acf_references_locate_template\u0028\u0029",
             "name": "jpkcom_acf_references_locate_template",

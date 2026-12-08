@@ -185,6 +185,13 @@
 </dt>
 <dd>Largest number of entries list-filters reports per axis.</dd>
 
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="namespaces/default.html#constant_JPKCOM_ACFREFERENCES_FLUSH_OPTION">JPKCOM_ACFREFERENCES_FLUSH_OPTION</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;jpkcom_acfreferences_flush_rewrite&#039;                            </span>
+</dt>
+<dd>Option that asks the next request to flush the rewrite rules</dd>
+
     </dl>
 
 
@@ -232,11 +239,25 @@
 <dd>Wrap an empty map so it encodes as {} rather than [].</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_acf_references_ability_capability_name">jpkcom_acf_references_ability_capability_name()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Capability required to run an ability, after the filter.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_jpkcom_acf_references_ability_capability">jpkcom_acf_references_ability_capability()</a>
     <span>
                                 &nbsp;: bool    </span>
 </dt>
 <dd>Capability required to run an ability.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_acf_references_ability_required_capabilities">jpkcom_acf_references_ability_required_capabilities()</a>
+    <span>
+                                &nbsp;: array&lt;int, string&gt;    </span>
+</dt>
+<dd>Capabilities the ability declares as `required_capabilities` (WordPress 7.2).</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_jpkcom_acf_references_ability_meta">jpkcom_acf_references_ability_meta()</a>
@@ -538,6 +559,41 @@
                                 &nbsp;: array&lt;string, mixed&gt;    </span>
 </dt>
 <dd>Project one reference into plain data, or [] when it cannot be read.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_acfreferences_rewrite_objects">jpkcom_acfreferences_rewrite_objects()</a>
+    <span>
+                                &nbsp;: array{post_types: string[], taxonomies: string[]}    </span>
+</dt>
+<dd>Post types and taxonomies this plugin registers</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_acfreferences_schedule_rewrite_flush">jpkcom_acfreferences_schedule_rewrite_flush()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Have the next request flush the rewrite rules (activation hook)</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_acfreferences_apply_rewrite_flush">jpkcom_acfreferences_apply_rewrite_flush()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Flush once when the activation asked for it (`init`, priority 999)</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_acfreferences_clear_rewrite_flush">jpkcom_acfreferences_clear_rewrite_flush()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Reset the flag once the rules are written (`wp_loaded`, last priority)</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_acfreferences_deactivate_rewrites">jpkcom_acfreferences_deactivate_rewrites()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Take the plugin&#039;s post types and taxonomies out of the rules (deactivation hook)</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_jpkcom_acf_references_locate_template">jpkcom_acf_references_locate_template()</a>
@@ -970,6 +1026,54 @@ defect for non-ASCII callers only.</p>
 
         
     </article>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_JPKCOM_ACFREFERENCES_FLUSH_OPTION">
+        JPKCOM_ACFREFERENCES_FLUSH_OPTION
+        <a href="namespaces/default.html#constant_JPKCOM_ACFREFERENCES_FLUSH_OPTION" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/rewrite-lifecycle.php"><a href="files/includes-rewrite-lifecycle.html"><abbr title="includes/rewrite-lifecycle.php">rewrite-lifecycle.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">41</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Option that asks the next request to flush the rewrite rules</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">JPKCOM_ACFREFERENCES_FLUSH_OPTION</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;jpkcom_acfreferences_flush_rewrite&#039;</span>
+</code>
+
+
+        <section class="phpdocumentor-description"><p>'1' = flush on the next <code class="prettyprint">init</code>, '0' = nothing to do. Autoloaded, so the
+check costs no query.</p>
+</section>
+
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="constant_JPKCOM_ACFREFERENCES_FLUSH_OPTION_tags">
+        Tags
+        <a href="namespaces/default.html#constant_JPKCOM_ACFREFERENCES_FLUSH_OPTION_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.2.5</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    </article>
             </section>
 
             <section class="phpdocumentor-functions">
@@ -1303,6 +1407,71 @@ is wrapped, so PHP callers keep array access where there is data.</p>
 
 </article>
                     <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_acf_references_ability_capability_name">
+        jpkcom_acf_references_ability_capability_name()
+        <a href="namespaces/default.html#function_jpkcom_acf_references_ability_capability_name" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">331</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Capability required to run an ability, after the filter.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_acf_references_ability_capability_name</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$ability</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+        <section class="phpdocumentor-description"><p>The one place the capability filter is read: the permission check uses it
+on every call, and from WordPress 7.2 on it is also declared as the
+ability's <code class="prettyprint">required_capabilities</code>
+(jpkcom_acf_references_ability_required_capabilities()).</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$ability</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Ability name.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_acf_references_ability_capability_name_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_acf_references_ability_capability_name_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.2.5</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Capability name.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_jpkcom_acf_references_ability_capability">
         jpkcom_acf_references_ability_capability()
         <a href="namespaces/default.html#function_jpkcom_acf_references_ability_capability" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1311,7 +1480,7 @@ is wrapped, so PHP callers keep array access where there is data.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">330</span>
+    <span class="phpdocumentor-element-found-in__line">363</span>
 
     </aside>
 
@@ -1367,6 +1536,76 @@ site may want it narrower.</p>
 
 </article>
                     <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_acf_references_ability_required_capabilities">
+        jpkcom_acf_references_ability_required_capabilities()
+        <a href="namespaces/default.html#function_jpkcom_acf_references_ability_required_capabilities" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">391</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Capabilities the ability declares as `required_capabilities` (WordPress 7.2).</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_acf_references_ability_required_capabilities</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$ability</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;int, string&gt;</span></code>
+
+        <section class="phpdocumentor-description"><p>From 7.2 on core checks each of them with current_user_can() before the
+permission callback, and its REST list reports them, so a client can ask for
+only the abilities the current user may run (<code class="prettyprint">has_required_capabilities</code>).
+The value is the capability the permission callback checks
+(jpkcom_acf_references_ability_capability_name()), read once at registration;
+the permission callback stays and both must pass. Empty before 7.2,
+where WP_Ability knows no such property and reports it through
+_doing_it_wrong(), and for a blank capability, which core would refuse
+together with the whole registration.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$ability</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Ability name.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_acf_references_ability_required_capabilities_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_acf_references_ability_required_capabilities_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.2.5</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;int, string&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Capabilities, or an empty list.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_jpkcom_acf_references_ability_meta">
         jpkcom_acf_references_ability_meta()
         <a href="namespaces/default.html#function_jpkcom_acf_references_ability_meta" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1375,7 +1614,7 @@ site may want it narrower.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">367</span>
+    <span class="phpdocumentor-element-found-in__line">424</span>
 
     </aside>
 
@@ -1442,7 +1681,7 @@ GET-only and POST answers 405.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">417</span>
+    <span class="phpdocumentor-element-found-in__line">474</span>
 
     </aside>
 
@@ -1519,7 +1758,7 @@ notice an absence to notice the failure.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">469</span>
+    <span class="phpdocumentor-element-found-in__line">526</span>
 
     </aside>
 
@@ -1585,7 +1824,7 @@ sibling plugins.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">499</span>
+    <span class="phpdocumentor-element-found-in__line">556</span>
 
     </aside>
 
@@ -1645,7 +1884,7 @@ sibling plugins.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">550</span>
+    <span class="phpdocumentor-element-found-in__line">607</span>
 
     </aside>
 
@@ -1705,7 +1944,7 @@ sibling plugins.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">601</span>
+    <span class="phpdocumentor-element-found-in__line">658</span>
 
     </aside>
 
@@ -1765,7 +2004,7 @@ sibling plugins.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">641</span>
+    <span class="phpdocumentor-element-found-in__line">698</span>
 
     </aside>
 
@@ -1829,7 +2068,7 @@ caller that cached it.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">716</span>
+    <span class="phpdocumentor-element-found-in__line">773</span>
 
     </aside>
 
@@ -1893,7 +2132,7 @@ post_password as a public property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">788</span>
+    <span class="phpdocumentor-element-found-in__line">845</span>
 
     </aside>
 
@@ -1953,7 +2192,7 @@ post_password as a public property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">822</span>
+    <span class="phpdocumentor-element-found-in__line">879</span>
 
     </aside>
 
@@ -2010,7 +2249,7 @@ hidden_missing_featured = published - ( published + featured row )</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">869</span>
+    <span class="phpdocumentor-element-found-in__line">926</span>
 
     </aside>
 
@@ -2058,7 +2297,7 @@ hidden_missing_featured = published - ( published + featured row )</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">890</span>
+    <span class="phpdocumentor-element-found-in__line">947</span>
 
     </aside>
 
@@ -2118,7 +2357,7 @@ hidden_missing_featured = published - ( published + featured row )</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">909</span>
+    <span class="phpdocumentor-element-found-in__line">966</span>
 
     </aside>
 
@@ -2178,7 +2417,7 @@ hidden_missing_featured = published - ( published + featured row )</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">928</span>
+    <span class="phpdocumentor-element-found-in__line">985</span>
 
     </aside>
 
@@ -2238,7 +2477,7 @@ hidden_missing_featured = published - ( published + featured row )</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">947</span>
+    <span class="phpdocumentor-element-found-in__line">1004</span>
 
     </aside>
 
@@ -2298,7 +2537,7 @@ hidden_missing_featured = published - ( published + featured row )</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1006</span>
+    <span class="phpdocumentor-element-found-in__line">1063</span>
 
     </aside>
 
@@ -2358,7 +2597,7 @@ hidden_missing_featured = published - ( published + featured row )</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1340</span>
+    <span class="phpdocumentor-element-found-in__line">1397</span>
 
     </aside>
 
@@ -2418,7 +2657,7 @@ hidden_missing_featured = published - ( published + featured row )</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1439</span>
+    <span class="phpdocumentor-element-found-in__line">1496</span>
 
     </aside>
 
@@ -2478,7 +2717,7 @@ hidden_missing_featured = published - ( published + featured row )</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1461</span>
+    <span class="phpdocumentor-element-found-in__line">1518</span>
 
     </aside>
 
@@ -2538,7 +2777,7 @@ hidden_missing_featured = published - ( published + featured row )</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1483</span>
+    <span class="phpdocumentor-element-found-in__line">1540</span>
 
     </aside>
 
@@ -2598,7 +2837,7 @@ hidden_missing_featured = published - ( published + featured row )</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1509</span>
+    <span class="phpdocumentor-element-found-in__line">1566</span>
 
     </aside>
 
@@ -2651,7 +2890,7 @@ apply_filters(), so third-party callbacks run whenever this is called.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1781</span>
+    <span class="phpdocumentor-element-found-in__line">1838</span>
 
     </aside>
 
@@ -2695,7 +2934,7 @@ which plugin wins depends on load order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1829</span>
+    <span class="phpdocumentor-element-found-in__line">1886</span>
 
     </aside>
 
@@ -4016,6 +4255,228 @@ so publishing them here would publish what the site never showed.</p>
 
 </article>
                     <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_acfreferences_rewrite_objects">
+        jpkcom_acfreferences_rewrite_objects()
+        <a href="namespaces/default.html#function_jpkcom_acfreferences_rewrite_objects" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/rewrite-lifecycle.php"><a href="files/includes-rewrite-lifecycle.html"><abbr title="includes/rewrite-lifecycle.php">rewrite-lifecycle.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">51</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Post types and taxonomies this plugin registers</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_acfreferences_rewrite_objects</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array{post_types: string[], taxonomies: string[]}</span></code>
+
+    
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_acfreferences_rewrite_objects_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_acfreferences_rewrite_objects_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.2.5</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array{post_types: string[], taxonomies: string[]}</span>
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_acfreferences_schedule_rewrite_flush">
+        jpkcom_acfreferences_schedule_rewrite_flush()
+        <a href="namespaces/default.html#function_jpkcom_acfreferences_schedule_rewrite_flush" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/rewrite-lifecycle.php"><a href="files/includes-rewrite-lifecycle.html"><abbr title="includes/rewrite-lifecycle.php">rewrite-lifecycle.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">66</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Have the next request flush the rewrite rules (activation hook)</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_acfreferences_schedule_rewrite_flush</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_acfreferences_schedule_rewrite_flush_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_acfreferences_schedule_rewrite_flush_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.2.5</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+    
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_acfreferences_apply_rewrite_flush">
+        jpkcom_acfreferences_apply_rewrite_flush()
+        <a href="namespaces/default.html#function_jpkcom_acfreferences_apply_rewrite_flush" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/rewrite-lifecycle.php"><a href="files/includes-rewrite-lifecycle.html"><abbr title="includes/rewrite-lifecycle.php">rewrite-lifecycle.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">82</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Flush once when the activation asked for it (`init`, priority 999)</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_acfreferences_apply_rewrite_flush</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+        <section class="phpdocumentor-description"><p>An installation that never ran the activation hook (updated from
+1.2.4 or earlier) has no flag yet; it gets '0', autoloaded, once - a
+missing option would cost a query on every request.</p>
+</section>
+
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_acfreferences_apply_rewrite_flush_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_acfreferences_apply_rewrite_flush_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.2.5</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+    
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_acfreferences_clear_rewrite_flush">
+        jpkcom_acfreferences_clear_rewrite_flush()
+        <a href="namespaces/default.html#function_jpkcom_acfreferences_clear_rewrite_flush" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/rewrite-lifecycle.php"><a href="files/includes-rewrite-lifecycle.html"><abbr title="includes/rewrite-lifecycle.php">rewrite-lifecycle.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">125</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Reset the flag once the rules are written (`wp_loaded`, last priority)</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_acfreferences_clear_rewrite_flush</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+        <section class="phpdocumentor-description"><p>Core's deferred flush runs on <code class="prettyprint">wp_loaded</code> at the default priority, so
+by now the new rules are in the database. A request that ends before
+<code class="prettyprint">wp_loaded</code> leaves the flag set, and the next request flushes instead.</p>
+<p>A parallel request that flushed first has already written the same
+rules. Core's update_option() then finds no changed row and returns
+before it updates this request's option cache, and WP::parse_request()
+reads the rules back from that cache: the old ones (measured on
+7.2-RC6: 3 of 4 parallel requests answered 404 although each had built
+the new rules). The cache is dropped in that case, so it is reloaded
+from the database, which holds the new rules.</p>
+</section>
+
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_acfreferences_clear_rewrite_flush_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_acfreferences_clear_rewrite_flush_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.2.5</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+    
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_acfreferences_deactivate_rewrites">
+        jpkcom_acfreferences_deactivate_rewrites()
+        <a href="namespaces/default.html#function_jpkcom_acfreferences_deactivate_rewrites" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/rewrite-lifecycle.php"><a href="files/includes-rewrite-lifecycle.html"><abbr title="includes/rewrite-lifecycle.php">rewrite-lifecycle.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">147</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Take the plugin&#039;s post types and taxonomies out of the rules (deactivation hook)</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_acfreferences_deactivate_rewrites</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+        <section class="phpdocumentor-description"><p>They are still registered in the deactivation request, so a plain flush
+would write their rules again.</p>
+</section>
+
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_acfreferences_deactivate_rewrites_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_acfreferences_deactivate_rewrites_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.2.5</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+    
+</article>
+                    <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_jpkcom_acf_references_locate_template">
         jpkcom_acf_references_locate_template()
         <a href="namespaces/default.html#function_jpkcom_acf_references_locate_template" class="headerlink"><i class="fas fa-link"></i></a>
@@ -4292,6 +4753,7 @@ jpkcom_acf_references_get_template_part('partials/reference/modal', '', ['data' 
                                                     <li class=""><a href="namespaces/default.html#constant_JPKCOM_ACFREFERENCES_ABILITY_PER_PAGE_MAX">JPKCOM_ACFREFERENCES_ABILITY_PER_PAGE_MAX</a></li>
                                                     <li class=""><a href="namespaces/default.html#constant_JPKCOM_ACFREFERENCES_ABILITY_SEARCH_MAX_BYTES">JPKCOM_ACFREFERENCES_ABILITY_SEARCH_MAX_BYTES</a></li>
                                                     <li class=""><a href="namespaces/default.html#constant_JPKCOM_ACFREFERENCES_ABILITY_VOCABULARY_LIMIT">JPKCOM_ACFREFERENCES_ABILITY_VOCABULARY_LIMIT</a></li>
+                                                    <li class=""><a href="namespaces/default.html#constant_JPKCOM_ACFREFERENCES_FLUSH_OPTION">JPKCOM_ACFREFERENCES_FLUSH_OPTION</a></li>
                                             </ul>
                 </li>
             
@@ -4303,6 +4765,7 @@ jpkcom_acf_references_get_template_part('partials/reference/modal', '', ['data' 
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_ability_archive_url">jpkcom_acf_references_ability_archive_url()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_ability_boundary">jpkcom_acf_references_ability_boundary()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_ability_capability">jpkcom_acf_references_ability_capability()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_ability_capability_name">jpkcom_acf_references_ability_capability_name()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_ability_count_query">jpkcom_acf_references_ability_count_query()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_ability_error">jpkcom_acf_references_ability_error()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_ability_get_reference">jpkcom_acf_references_ability_get_reference()</a></li>
@@ -4320,6 +4783,7 @@ jpkcom_acf_references_get_template_part('partials/reference/modal', '', ['data' 
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_ability_query_references">jpkcom_acf_references_ability_query_references()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_ability_query_references_inner">jpkcom_acf_references_ability_query_references_inner()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_ability_related_vocabulary">jpkcom_acf_references_ability_related_vocabulary()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_ability_required_capabilities">jpkcom_acf_references_ability_required_capabilities()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_ability_slug_list">jpkcom_acf_references_ability_slug_list()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_ability_validate_input_keys">jpkcom_acf_references_ability_validate_input_keys()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_ability_validate_search">jpkcom_acf_references_ability_validate_search()</a></li>
@@ -4348,6 +4812,11 @@ jpkcom_acf_references_get_template_part('partials/reference/modal', '', ['data' 
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_register_ability_category">jpkcom_acf_references_register_ability_category()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_shortcodes_page">jpkcom_acf_references_shortcodes_page()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_acf_references_template_include">jpkcom_acf_references_template_include()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_acfreferences_apply_rewrite_flush">jpkcom_acfreferences_apply_rewrite_flush()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_acfreferences_clear_rewrite_flush">jpkcom_acfreferences_clear_rewrite_flush()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_acfreferences_deactivate_rewrites">jpkcom_acfreferences_deactivate_rewrites()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_acfreferences_rewrite_objects">jpkcom_acfreferences_rewrite_objects()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_acfreferences_schedule_rewrite_flush">jpkcom_acfreferences_schedule_rewrite_flush()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_get_acf_field_label">jpkcom_get_acf_field_label()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_human_readable_relative_date">jpkcom_human_readable_relative_date()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_render_acf_fields">jpkcom_render_acf_fields()</a></li>
