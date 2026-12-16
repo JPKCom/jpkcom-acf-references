@@ -102,15 +102,15 @@ function jpkcom_acfref_meta_to_term_ids( mixed $raw ): array {
  * WHY THIS IS NOT JUST wp_get_object_terms()
  * ------------------------------------------
  * WPML rewrites term IDs to the *current* language. This script runs in the
- * site's default language, so a Hungarian post whose relation genuinely points
- * at the Hungarian term came back carrying the German one — while the meta
- * value, which WPML does not touch, still held the Hungarian ID. The result was
+ * site's default language, so a translated post whose relation genuinely points
+ * at the translated term came back carrying the default one — while the meta
+ * value, which WPML does not touch, still held the translated ID. The result was
  * a reported mismatch for every translated post on a multilingual site: the
  * check that gates this migration was unusable precisely where the migration is
  * riskiest.
  *
  * Measured on a real installation: raw relation [43], meta ["43"],
- * wp_get_object_terms() [22] in the de context and [43] in hu.
+ * wp_get_object_terms() [22] in the default language and [43] in the second one.
  *
  * Switching to the post's own language for the duration of the read makes both
  * sides speak about the same language. On a monolingual site nothing happens —

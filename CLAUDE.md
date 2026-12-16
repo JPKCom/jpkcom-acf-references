@@ -890,12 +890,12 @@ useless as a gate:
   fatal error, every time.
 - **It reported every translated post as drifted.** It compared raw meta against
   `wp_get_object_terms()`, which WPML rewrites to the *current* language. Running
-  in the default language, a Hungarian post with a correct Hungarian relation
-  came back carrying the German term while its meta held the Hungarian ID.
+  in the default language, a translated post with a correct translated relation
+  came back carrying the default-language term while its meta held the translated ID.
   `jpkcom_acfref_object_term_ids()` now reads each post's terms in that post's own
   language; on a monolingual site it is a no-op. Verified both ways on a
-  multilingual production copy: 62 posts clean, and an injected mismatch on a
-  translated post still reported, with the correct Hungarian IDs.
+  multilingual test site: all posts clean, and an injected mismatch on a
+  translated post still reported, with the IDs of its own language.
 
 Also worth knowing: on an empty site exit 0 is trivially true. Run it against
 the data you intend to ship against.
@@ -931,16 +931,16 @@ the unfiltered one. `tax_query` is immune — it never looks at the meta value.
 
 ### WPML: measured — the switch *fixes* the secondary language
 
-Measured on a production copy (WPML 4.9.5, de/hu/pl, 62 references of which 6
-translated into Hungarian). Both query variants were rendered by one shortcode
+Measured on a multilingual test site (WPML 4.9.5, a few of the references
+translated into the second language). Both query variants were rendered by one shortcode
 in the same frontend request, so the language context is identical for both.
-The filter asks for the **German** term ID 22 — which is what a shortcode with a
+The filter asks for the **default-language** term ID 22 — which is what a shortcode with a
 hardcoded `type="22"` does on every page, in every language:
 
 | Language | `meta_query` + `LIKE` (old) | `tax_query` (new) |
 |---|---|---|
-| de | 34 references | 34 references, identical set |
-| hu | **0 references** | **6 references** (the Hungarian ones) |
+| default language | all matching references | identical set |
+| second language | **0 references** | **all translated references** |
 
 `WPML_Query_Parser::adjust_taxonomy_query()` rewrites the `terms` of every
 `tax_query` condition to the current language
