@@ -152,6 +152,16 @@ require_once JPKCOM_ACFREFERENCES_PLUGIN_PATH . 'includes/password-protection.ph
 
 
 /**
+ * Keep unpublished customers, locations and references off the website
+ *
+ * Not overridable, for the same reason.
+ *
+ * @since 1.3.0
+ */
+require_once JPKCOM_ACFREFERENCES_PLUGIN_PATH . 'includes/unpublished-relations.php';
+
+
+/**
  * Load the shared reference data layer
  *
  * Holds the visibility rule and the projection of a reference into plain data.
