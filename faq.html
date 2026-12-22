@@ -119,8 +119,12 @@ Technologies: “WordPress”, “React”, “PHP”</p>
 <p><strong>Filter 1 &amp; Filter 2</strong> (reference-filter-1,
 reference-filter-2) - Custom dimensions: - Configure these for your
 specific needs (e.g., “Project Size”, “Technology Stack”, “Service
-Type”) - Both support hierarchical organization - Can be displayed and
-filtered independently</p>
+Type”) - Give them a name under <strong>References → Options → Filter
+Names</strong> (since 1.3.0). It is the heading on the reference page
+and the label in the lists; without a name both show “Filter 1” and
+“Filter 2”. With WPML the names can be translated under String
+Translation - Both support hierarchical organization - Can be displayed
+and filtered independently</p>
 <p>Display them with shortcodes:</p>
 <pre><code>[jpkcom_acf_references_types]
 [jpkcom_acf_references_filter_1]
@@ -130,11 +134,15 @@ interactive filtering work?</h3>
 <p>The interactive filter system provides instant client-side filtering
 without page reloads:</p>
 <p><strong>Features:</strong> - Dropdown controls for each taxonomy
-(type, filter 1, filter 2) - Multiple selections per filter (checkboxes
-in dropdown) - “OR” logic within a filter (show if ANY selected term
-matches) - “AND” logic between filters (show only if ALL filters match)
-- “Reset all filters” button to clear selections - “No results” message
-when no references match - Works with both list and card layouts</p>
+(type, filter 1, filter 2) - One term per filter; choosing another one
+replaces it - “AND” logic between filters (show only if ALL filters
+match) - “Reset all filters” button to clear selections - “No results”
+message when no references match - Works with all three layouts - The
+chosen filters are kept in the address bar: they survive a reload, and
+the address can be shared (since 1.3.0). The address belongs to the
+attributes of the shortcode: after you change them, an old link shows
+the complete list. With several filterable lists on a page it keeps the
+list that was used last</p>
 <p><strong>Example usage:</strong></p>
 <pre><code>[jpkcom_acf_references_list show_filters=&quot;true&quot; show_filter=&quot;0,1,2&quot; reset_button=&quot;true&quot; filter_title_0=&quot;Type&quot; filter_title_1=&quot;Category&quot; filter_title_2=&quot;Tech&quot; layout=&quot;cards&quot;]</code></pre>
 <p><strong>How it works technically:</strong> - All references load on
@@ -147,10 +155,10 @@ difference between the three layouts?</h3>
 <p>The <code>layout</code> attribute controls how references are
 displayed:</p>
 <p><strong>List Layout</strong> (<code>layout="list"</code>, default): -
-Compact view with title, excerpt, and metadata - Uses
+Compact view with title, date, type, customer and location - Uses
 <code>templates/shortcodes/partials/list-items.php</code> - Good for
-text-heavy reference lists - Smaller thumbnails or no images - Best for
-dense content with lots of references</p>
+text-heavy reference lists - No images and no short description - Best
+for dense content with lots of references</p>
 <p><strong>Cards Layout</strong> (<code>layout="cards"</code>): -
 Grid-based card display with larger images (16:9 format) - Uses
 <code>templates/shortcodes/partials/list-cards.php</code> - Better for
@@ -193,7 +201,9 @@ can redirect them:</p>
 </ol>
 <p>When enabled: - Visitors accessing <code>/references/</code> are
 redirected (HTTP 307) - Single reference pages remain accessible at
-<code>/references/post-slug/</code> - Useful if you only want references
+<code>/reference/post-slug/</code> - “Back to overview” and the
+breadcrumb on these pages link to your custom redirect URL. Without one
+they are left out (since 1.3.0) - Useful if you only want references
 displayed via shortcodes</p>
 <h3 id="how-do-image-galleries-work">How do image galleries work?</h3>
 <p>References can have image galleries with a professional lightbox

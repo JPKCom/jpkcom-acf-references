@@ -251,7 +251,7 @@ because MariaDB casts '' to '0000-00-00'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/references-data.php"><a href="files/includes-references-data.html"><abbr title="includes/references-data.php">references-data.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">62</span>
+    <span class="phpdocumentor-element-found-in__line">68</span>
 
     </aside>
 
@@ -285,6 +285,10 @@ which is why the number of references carrying the row cannot be read off
 this query and needs one of its own.</p>
 </li>
 </ol>
+<p>Password-protected references are left out, unlike in the list shortcode, which
+shows their titles. The abilities return nothing about them, and a query that
+matched them would tell by its counts what they contain: main content through
+the search, customer and location through the filters.</p>
 <p><code class="prettyprint">current_time( 'Y-m-d' )</code> and not <code class="prettyprint">date()</code>: WordPress sets the PHP timezone
 to UTC in wp-settings.php, so <code class="prettyprint">date()</code> returns the UTC date and an expired
 reference would stay visible for the length of the site's offset past local
@@ -318,6 +322,12 @@ midnight.</p>
                                             <span class="phpdocumentor-tag-link">1.2.0</span>
                                                                                                         
                                     </dd>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.3.0</span>
+                                                                                                            <section class="phpdocumentor-description"><p>Leaves out password-protected references.</p>
+</section>
+
+                                    </dd>
                         </dl>
 
             <section>
@@ -339,7 +349,7 @@ midnight.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/references-data.php"><a href="files/includes-references-data.html"><abbr title="includes/references-data.php">references-data.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">135</span>
+    <span class="phpdocumentor-element-found-in__line">142</span>
 
     </aside>
 
@@ -406,7 +416,7 @@ createFromFormat() throw a ValueError, and MySQL longtext stores NUL.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/references-data.php"><a href="files/includes-references-data.html"><abbr title="includes/references-data.php">references-data.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">188</span>
+    <span class="phpdocumentor-element-found-in__line">195</span>
 
     </aside>
 
@@ -466,7 +476,7 @@ createFromFormat() throw a ValueError, and MySQL longtext stores NUL.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/references-data.php"><a href="files/includes-references-data.html"><abbr title="includes/references-data.php">references-data.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">225</span>
+    <span class="phpdocumentor-element-found-in__line">232</span>
 
     </aside>
 
@@ -537,7 +547,7 @@ this guard a reference with no customer projects itself as its own customer.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/references-data.php"><a href="files/includes-references-data.html"><abbr title="includes/references-data.php">references-data.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">296</span>
+    <span class="phpdocumentor-element-found-in__line">303</span>
 
     </aside>
 
@@ -602,7 +612,7 @@ produce a permalink where the caller expects an image.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/references-data.php"><a href="files/includes-references-data.html"><abbr title="includes/references-data.php">references-data.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">341</span>
+    <span class="phpdocumentor-element-found-in__line">348</span>
 
     </aside>
 
@@ -666,7 +676,7 @@ ACF's formatted array, so this does not depend on the field's return_format.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/references-data.php"><a href="files/includes-references-data.html"><abbr title="includes/references-data.php">references-data.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">407</span>
+    <span class="phpdocumentor-element-found-in__line">414</span>
 
     </aside>
 
@@ -740,7 +750,7 @@ save routine). tools/check-term-sync.php is what detects that drift.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/references-data.php"><a href="files/includes-references-data.html"><abbr title="includes/references-data.php">references-data.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">478</span>
+    <span class="phpdocumentor-element-found-in__line">485</span>
 
     </aside>
 
@@ -760,9 +770,9 @@ and a non-positive id.</p>
 <p>&quot;Does not exist&quot; and &quot;cannot be read&quot; return the same empty array on
 purpose, so the ability above cannot be used to probe which IDs exist.</p>
 <p><code class="prettyprint">$full</code> adds the detail block. It is emitted ONLY for a reference whose
-detail page would actually render for an anonymous visitor: an external
-reference URL 307s every visitor away (redirects.php:59-77) and an expired
-reference 307s to the archive (redirects.php:149-206). For those the
+detail page would actually render for an anonymous visitor: an expired
+reference 307s to the archive and an external reference URL 307s every
+visitor away, in this order (redirects.php). For those the
 address, the gallery and the description have no public render path at all,
 so publishing them here would publish what the site never showed.</p>
 </section>

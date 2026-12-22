@@ -201,7 +201,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/template-loader.php"><a href="files/includes-template-loader.html"><abbr title="includes/template-loader.php">template-loader.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">35</span>
+    <span class="phpdocumentor-element-found-in__line">36</span>
 
     </aside>
 
@@ -217,7 +217,8 @@
 <li>Child Theme: /wp-content/themes/your-child-theme/jpkcom-acf-references/</li>
 <li>Parent Theme: /wp-content/themes/your-theme/jpkcom-acf-references/</li>
 <li>MU plugin override: /wp-content/mu-plugins/jpkcom-acf-references-overrides/templates/</li>
-<li>Plugin itself: /wp-content/plugins/jpkcom-acf-references/templates/ (or debug-templates/ if WP_DEBUG)</li>
+<li>Plugin itself, only if WP_DEBUG: /wp-content/plugins/jpkcom-acf-references/debug-templates/</li>
+<li>Plugin itself: /wp-content/plugins/jpkcom-acf-references/templates/</li>
 </ol>
 </section>
 
@@ -269,7 +270,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/template-loader.php"><a href="files/includes-template-loader.html"><abbr title="includes/template-loader.php">template-loader.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">130</span>
+    <span class="phpdocumentor-element-found-in__line">101</span>
 
     </aside>
 
@@ -281,7 +282,9 @@
                     <span class="phpdocumentor-signature__name">jpkcom_acf_references_template_include</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$template</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
         <section class="phpdocumentor-description"><p>Intercepts WordPress template_include filter and loads custom templates
-for reference, reference_customer, and reference_location post types (single and archive views).</p>
+for reference, reference_customer, and reference_location post types (single and archive views).
+The embed view (/embed/) stays with WordPress, which has its own template for it.
+So does everything while ACF is not active: the plugin's templates need its fields.</p>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -332,7 +335,7 @@ for reference, reference_customer, and reference_location post types (single and
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/template-loader.php"><a href="files/includes-template-loader.html"><abbr title="includes/template-loader.php">template-loader.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">206</span>
+    <span class="phpdocumentor-element-found-in__line">185</span>
 
     </aside>
 

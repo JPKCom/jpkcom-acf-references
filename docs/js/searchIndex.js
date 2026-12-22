@@ -196,6 +196,16 @@ Search.appendIndex(
             "summary": "Register\u0020every\u0020ability\u0020this\u0020plugin\u0020provides.",
             "url": "namespaces/default.html#function_jpkcom_acf_references_register_abilities"
         },                {
+            "fqsen": "\\jpkcom_acf_version_notice\u0028\u0029",
+            "name": "jpkcom_acf_version_notice",
+            "summary": "Ask\u0020for\u0020an\u0020ACF\u0020Pro\u0020update\u0020on\u0020the\u0020plugins\u0020and\u0020the\u0020updates\u0020screen",
+            "url": "namespaces/default.html#function_jpkcom_acf_version_notice"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_filter_label_field\u0028\u0029",
+            "name": "jpkcom_acf_references_filter_label_field",
+            "summary": "Render\u0020the\u0020field\u0020for\u0020the\u0020name\u0020of\u0020a\u0020filter",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_filter_label_field"
+        },                {
             "fqsen": "\\jpkcom_acf_references_disable_archive_field\u0028\u0029",
             "name": "jpkcom_acf_references_disable_archive_field",
             "summary": "Render\u0020disable\u0020archive\u0020checkbox\u0020field",
@@ -311,6 +321,26 @@ Search.appendIndex(
             "summary": "Fetch\u0020and\u0020decode\u0020a\u0020remote\u0020manifest\u0020file.",
             "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#method_get_remote_manifest"
         },                {
+            "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003Acheck_again\u0028\u0029",
+            "name": "check_again",
+            "summary": "\u0022Check\u0020again\u0022\u0020on\u0020the\u0020Updates\u0020screen\u003A\u0020ask\u0020for\u0020every\u0020member\u0027s\u0020manifest\u0020now.",
+            "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#method_check_again"
+        },                {
+            "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003Ais_due\u0028\u0029",
+            "name": "is_due",
+            "summary": "Whether\u0020\u0022Check\u0020again\u0022\u0020asked\u0020for\u0020this\u0020manifest\u0020and\u0020it\u0020was\u0020not\u0020fetched\u0020since.",
+            "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#method_is_due"
+        },                {
+            "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003A\u0024recheck",
+            "name": "recheck",
+            "summary": "",
+            "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#property_recheck"
+        },                {
+            "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003Aset_recheck\u0028\u0029",
+            "name": "set_recheck",
+            "summary": "Store\u0020the\u0020state\u0020of\u0020\u0022Check\u0020again\u0022.",
+            "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#method_set_recheck"
+        },                {
             "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003Aremember_failure\u0028\u0029",
             "name": "remember_failure",
             "summary": "Back\u0020off\u0020after\u0020a\u0020failed\u0020manifest\u0020fetch.",
@@ -335,6 +365,16 @@ Search.appendIndex(
             "name": "check_update",
             "summary": "Inject\u0020update\u0020information\u0020for\u0020every\u0020family\u0020member.",
             "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#method_check_update"
+        },                {
+            "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003Ais_update_requested\u0028\u0029",
+            "name": "is_update_requested",
+            "summary": "Whether\u0020this\u0020request\u0020is\u0020an\u0020update\u0020of\u0020this\u0020plugin\u0020that\u0020someone\u0020clicked,\u0020or\nnamed\u0020on\u0020the\u0020command\u0020line\u0020of\u0020WP\u002DCLI.",
+            "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#method_is_update_requested"
+        },                {
+            "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003Ais_named_in_cli_update\u0028\u0029",
+            "name": "is_named_in_cli_update",
+            "summary": "Whether\u0020this\u0020process\u0020is\u0020\u0060wp\u0020plugin\u0020update\u0020\u003Cplugin\u003E...\u0060\u0020and\u0020names\u0020this\u0020plugin.",
+            "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#method_is_named_in_cli_update"
         },                {
             "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003Aentry\u0028\u0029",
             "name": "entry",
@@ -418,13 +458,23 @@ Search.appendIndex(
         },                {
             "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003AREAD_FETCH_BUDGET",
             "name": "READ_FETCH_BUDGET",
-            "summary": "Uncached\u0020manifest\u0020fetches\u0020allowed\u0020per\u0020request\u0020while\u0020rendering\u0020update\u0020data.",
+            "summary": "Manifest\u0020fetches\u0020allowed\u0020per\u0020request\u0020while\u0020rendering\u0020update\u0020data.",
             "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#constant_READ_FETCH_BUDGET"
         },                {
             "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003ASLOW_FETCH_SECONDS",
             "name": "SLOW_FETCH_SECONDS",
             "summary": "A\u0020successful\u0020fetch\u0020slower\u0020than\u0020this\u0020\u0028seconds\u0029\u0020also\u0020trips\u0020the\u0020host\u0020breaker.",
             "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#constant_SLOW_FETCH_SECONDS"
+        },                {
+            "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003ARECHECK_SECONDS",
+            "name": "RECHECK_SECONDS",
+            "summary": "\u0022Check\u0020again\u0022\u0020starts\u0020no\u0020further\u0020fetch\u0020after\u0020this\u0020many\u0020seconds.\u0020The\u0020value\u0020is\nwhat\u0020a\u0020cold\u0020read\u0020may\u0020already\u0020take\u0020before\u0020its\u0020last\u0020fetch\u003A\u0020READ_FETCH_BUDGET\u0020\u002D\u00201\nfetches\u0020just\u0020below\u0020SLOW_FETCH_SECONDS.",
+            "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#constant_RECHECK_SECONDS"
+        },                {
+            "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003ARECHECK_KEY",
+            "name": "RECHECK_KEY",
+            "summary": "Site\u0020transient\u0020with\u0020the\u0020state\u0020of\u0020\u0022Check\u0020again\u0022\u003A\u0020\u0060at\u0060\u0020\u0028time\u0020of\u0020the\u0020click\u0029\nand\u0020\u0060due\u0060\u0020\u0028slugs\u0020whose\u0020cached\u0020manifest\u0020still\u0020has\u0020to\u0020be\u0020replaced\u0029.",
+            "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#constant_RECHECK_KEY"
         },                {
             "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003A\u0024plugin_slug",
             "name": "plugin_slug",
@@ -471,20 +521,25 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#property_read_fetches"
         },                {
-            "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003A\u0024validated_urls",
-            "name": "validated_urls",
+            "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003A\u0024host_failed",
+            "name": "host_failed",
             "summary": "",
-            "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#property_validated_urls"
+            "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#property_host_failed"
+        },                {
+            "fqsen": "\\JPKComAcfReferencesGitUpdate\\JPKComGitPluginUpdater\u003A\u003A\u0024asked",
+            "name": "asked",
+            "summary": "",
+            "url": "classes/JPKComAcfReferencesGitUpdate-JPKComGitPluginUpdater.html#property_asked"
+        },                {
+            "fqsen": "\\jpkcom_acf_value_to_text\u0028\u0029",
+            "name": "jpkcom_acf_value_to_text",
+            "summary": "Turn\u0020any\u0020ACF\u0020value\u0020into\u0020plain\u0020text",
+            "url": "namespaces/default.html#function_jpkcom_acf_value_to_text"
         },                {
             "fqsen": "\\jpkcom_render_acf_fields\u0028\u0029",
             "name": "jpkcom_render_acf_fields",
             "summary": "Renders\u0020all\u0020ACF\u0020fields\u0020of\u0020a\u0020post\u0020with\u0020Bootstrap\u00205\u0020markup\u0020and\u0020smart\u0020icons",
             "url": "namespaces/default.html#function_jpkcom_render_acf_fields"
-        },                {
-            "fqsen": "\\acf_get_field_label\u0028\u0029",
-            "name": "acf_get_field_label",
-            "summary": "Get\u0020ACF\u0020field\u0020label\u0020by\u0020field\u0020key\u0020or\u0020field\u0020name",
-            "url": "namespaces/default.html#function_acf_get_field_label"
         },                {
             "fqsen": "\\jpkcom_get_acf_field_label\u0028\u0029",
             "name": "jpkcom_get_acf_field_label",
@@ -510,6 +565,81 @@ Search.appendIndex(
             "name": "jpkcom_acf_references_pagination",
             "summary": "Output\u0020Bootstrap\u00205\u0020pagination\u0020navigation",
             "url": "namespaces/default.html#function_jpkcom_acf_references_pagination"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_fields_hidden\u0028\u0029",
+            "name": "jpkcom_acf_references_fields_hidden",
+            "summary": "Whether\u0020the\u0020fields\u0020of\u0020a\u0020post\u0020are\u0020hidden\u0020in\u0020the\u0020current\u0020request",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_fields_hidden"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_hide_field_value\u0028\u0029",
+            "name": "jpkcom_acf_references_hide_field_value",
+            "summary": "Hide\u0020a\u0020field\u0020value\u0020when\u0020ACF\u0020formats\u0020it\u0020for\u0020display",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_hide_field_value"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_hide_thumbnail_id\u0028\u0029",
+            "name": "jpkcom_acf_references_hide_thumbnail_id",
+            "summary": "Hide\u0020the\u0020featured\u0020image\u0020of\u0020a\u0020locked\u0020reference,\u0020customer\u0020or\u0020location",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_hide_thumbnail_id"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_password_form_fallback\u0028\u0029",
+            "name": "jpkcom_acf_references_password_form_fallback",
+            "summary": "Print\u0020the\u0020password\u0020form\u0020on\u0020a\u0020locked\u0020single\u0020reference\u0020that\u0020has\u0020not\u0020shown\u0020it\u0020yet",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_password_form_fallback"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_not_expired_sql\u0028\u0029",
+            "name": "jpkcom_acf_references_not_expired_sql",
+            "summary": "SQL\u0020condition\u0020that\u0020leaves\u0020out\u0020expired\u0020references",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_not_expired_sql"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_expired_where\u0028\u0029",
+            "name": "jpkcom_acf_references_expired_where",
+            "summary": "Add\u0020the\u0020condition\u0020to\u0020every\u0020WP_Query\u0020that\u0020asks\u0020for\u0020it",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_expired_where"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_skip_expired_in_search\u0028\u0029",
+            "name": "jpkcom_acf_references_skip_expired_in_search",
+            "summary": "Leave\u0020expired\u0020references\u0020out\u0020of\u0020the\u0020site\u0020search",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_skip_expired_in_search"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_skip_expired_in_sitemap\u0028\u0029",
+            "name": "jpkcom_acf_references_skip_expired_in_sitemap",
+            "summary": "Leave\u0020expired\u0020references\u0020out\u0020of\u0020WordPress\u0027\u0020own\u0020sitemap",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_skip_expired_in_sitemap"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_rank_math_where\u0028\u0029",
+            "name": "jpkcom_acf_references_rank_math_where",
+            "summary": "Leave\u0020expired\u0020references\u0020out\u0020of\u0020the\u0020sitemaps\u0020of\u0020Rank\u0020Math",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_rank_math_where"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_renew_rank_math_sitemap\u0028\u0029",
+            "name": "jpkcom_acf_references_renew_rank_math_sitemap",
+            "summary": "Renew\u0020Rank\u0020Math\u0027s\u0020stored\u0020sitemap\u0020of\u0020the\u0020references\u0020once\u0020a\u0020day",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_renew_rank_math_sitemap"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_yoast_where\u0028\u0029",
+            "name": "jpkcom_acf_references_yoast_where",
+            "summary": "Leave\u0020expired\u0020references\u0020out\u0020of\u0020the\u0020sitemap\u0020of\u0020Yoast\u0020SEO",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_yoast_where"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_skip_expired_neighbour\u0028\u0029",
+            "name": "jpkcom_acf_references_skip_expired_neighbour",
+            "summary": "Skip\u0020expired\u0020references\u0020in\u0020the\u0020previous\u0020and\u0020next\u0020links",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_skip_expired_neighbour"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_external_url\u0028\u0029",
+            "name": "jpkcom_acf_references_external_url",
+            "summary": "The\u0020complete\u0020address\u0020a\u0020reference\u0020redirects\u0020to",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_external_url"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_overview_url\u0028\u0029",
+            "name": "jpkcom_acf_references_overview_url",
+            "summary": "Address\u0020of\u0020the\u0020page\u0020that\u0020lists\u0020the\u0020references",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_overview_url"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_filter_label\u0028\u0029",
+            "name": "jpkcom_acf_references_filter_label",
+            "summary": "Name\u0020of\u0020one\u0020of\u0020the\u0020two\u0020free\u0020filters",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_filter_label"
         },                {
             "fqsen": "\\jpkcom_acf_references_build_reference_query_args\u0028\u0029",
             "name": "jpkcom_acf_references_build_reference_query_args",
@@ -556,6 +686,16 @@ Search.appendIndex(
             "summary": "Option\u0020that\u0020asks\u0020the\u0020next\u0020request\u0020to\u0020flush\u0020the\u0020rewrite\u0020rules",
             "url": "namespaces/default.html#constant_JPKCOM_ACFREFERENCES_FLUSH_OPTION"
         },                {
+            "fqsen": "\\JPKCOM_ACFREFERENCES_FLUSH_ATTEMPT_OPTION",
+            "name": "JPKCOM_ACFREFERENCES_FLUSH_ATTEMPT_OPTION",
+            "summary": "Option\u0020with\u0020the\u0020time\u0020a\u0020site\u0020of\u0020a\u0020multisite\u0020last\u0020tried\u0020to\u0020get\u0020its\u0020missing\u0020rule",
+            "url": "namespaces/default.html#constant_JPKCOM_ACFREFERENCES_FLUSH_ATTEMPT_OPTION"
+        },                {
+            "fqsen": "\\JPKCOM_ACFREFERENCES_ACTIVATED_OPTION",
+            "name": "JPKCOM_ACFREFERENCES_ACTIVATED_OPTION",
+            "summary": "Network\u0020option\u0020with\u0020the\u0020time\u0020of\u0020the\u0020last\u0020activation\u0020on\u0020a\u0020multisite",
+            "url": "namespaces/default.html#constant_JPKCOM_ACFREFERENCES_ACTIVATED_OPTION"
+        },                {
             "fqsen": "\\jpkcom_acfreferences_rewrite_objects\u0028\u0029",
             "name": "jpkcom_acfreferences_rewrite_objects",
             "summary": "Post\u0020types\u0020and\u0020taxonomies\u0020this\u0020plugin\u0020registers",
@@ -565,6 +705,16 @@ Search.appendIndex(
             "name": "jpkcom_acfreferences_schedule_rewrite_flush",
             "summary": "Have\u0020the\u0020next\u0020request\u0020flush\u0020the\u0020rewrite\u0020rules\u0020\u0028activation\u0020hook\u0029",
             "url": "namespaces/default.html#function_jpkcom_acfreferences_schedule_rewrite_flush"
+        },                {
+            "fqsen": "\\jpkcom_acfreferences_rewrite_rule_missing\u0028\u0029",
+            "name": "jpkcom_acfreferences_rewrite_rule_missing",
+            "summary": "Whether\u0020the\u0020stored\u0020rules\u0020lack\u0020the\u0020rule\u0020for\u0020this\u0020site\u0027s\u0020single\u0020references",
+            "url": "namespaces/default.html#function_jpkcom_acfreferences_rewrite_rule_missing"
+        },                {
+            "fqsen": "\\jpkcom_acfreferences_may_repair_rewrites\u0028\u0029",
+            "name": "jpkcom_acfreferences_may_repair_rewrites",
+            "summary": "Whether\u0020this\u0020site\u0020of\u0020a\u0020multisite\u0020has\u0020to\u0020flush\u0020because\u0020its\u0020rule\u0020is\u0020missing",
+            "url": "namespaces/default.html#function_jpkcom_acfreferences_may_repair_rewrites"
         },                {
             "fqsen": "\\jpkcom_acfreferences_apply_rewrite_flush\u0028\u0029",
             "name": "jpkcom_acfreferences_apply_rewrite_flush",
@@ -595,6 +745,31 @@ Search.appendIndex(
             "name": "jpkcom_acf_references_get_template_part",
             "summary": "Load\u0020partial\u0020templates\u0020with\u0020full\u0020override\u0020support",
             "url": "namespaces/default.html#function_jpkcom_acf_references_get_template_part"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_is_public_relation\u0028\u0029",
+            "name": "jpkcom_acf_references_is_public_relation",
+            "summary": "Whether\u0020a\u0020field\u0020value\u0020is\u0020formatted\u0020for\u0020the\u0020website",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_is_public_relation"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_hide_unpublished_related\u0028\u0029",
+            "name": "jpkcom_acf_references_hide_unpublished_related",
+            "summary": "Drop\u0020the\u0020IDs\u0020of\u0020unpublished\u0020posts\u0020before\u0020ACF\u0020turns\u0020them\u0020into\u0020posts",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_hide_unpublished_related"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_empty_related_list\u0028\u0029",
+            "name": "jpkcom_acf_references_empty_related_list",
+            "summary": "Return\u0020an\u0020empty\u0020list\u0020when\u0020no\u0020published\u0020post\u0020is\u0020left",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_empty_related_list"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_copy_acf_field_keys\u0028\u0029",
+            "name": "jpkcom_acf_references_copy_acf_field_keys",
+            "summary": "Copy\u0020the\u0020ACF\u0020field\u0020keys\u0020a\u0020translation\u0020does\u0020not\u0020have\u0020yet",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_copy_acf_field_keys"
+        },                {
+            "fqsen": "\\jpkcom_acf_references_wpml_translation_saved\u0028\u0029",
+            "name": "jpkcom_acf_references_wpml_translation_saved",
+            "summary": "Copy\u0020the\u0020field\u0020keys\u0020when\u0020WPML\u0020has\u0020finished\u0020or\u0020saved\u0020a\u0020translation",
+            "url": "namespaces/default.html#function_jpkcom_acf_references_wpml_translation_saved"
         },                {
             "fqsen": "\\JPKCOM_ACFREFERENCES_VERSION",
             "name": "JPKCOM_ACFREFERENCES_VERSION",

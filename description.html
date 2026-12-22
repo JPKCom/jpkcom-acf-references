@@ -37,7 +37,12 @@ navigation, and screen reader support throughout</li>
 to work:</p>
 <ul>
 <li><a href="https://www.advancedcustomfields.com/">Advanced Custom
-Fields Pro</a> (v6.0+)</li>
+Fields Pro</a> 6.8.11 or newer; on WordPress 7.2 and newer 6.8.13.1 or
+newer. With an older version the plugin keeps working and shows a notice
+on the Plugins and Updates screens: before 6.8.11 authors could link
+their own entry to an entry they are not allowed to edit, and before
+6.8.13.1 WordPress 7.2 permanently damages the links in text fields when
+an entry is saved</li>
 <li><a href="https://wordpress.org/plugins/acf-quickedit-fields/">ACF
 Quick Edit Fields</a> (for inline editing)</li>
 </ul>
@@ -94,10 +99,8 @@ href="https://jpkcom.github.io/jpkcom-acf-references/docs/">https://jpkcom.githu
 classes, hooks, and filters available in the plugin.</p>
 <h3 id="get-template-parts">Get Template Parts</h3>
 <div class="sourceCode" id="cb1"><pre
-class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Native WordPress:</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>get_template_part( <span class="st">&#39;jpkcom-acf-references/partials/reference/customer&#39;</span> )<span class="ot">;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">// Plugin:</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>jpkcom_acf_references_get_template_part( <span class="st">&#39;partials/reference/customer&#39;</span> )<span class="ot">;</span></span></code></pre></div>
+class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Your theme&#39;s copy, the mu-plugin override or the plugin&#39;s own file.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>jpkcom_acf_references_get_template_part( <span class="st">&#39;partials/reference/reference_customer&#39;</span> )<span class="ot">;</span></span></code></pre></div>
 <h3 id="shortcodes">Shortcodes</h3>
 <p>All shortcode attributes are optional.</p>
 <h4 id="reference-list-with-interactive-filter-functions">Reference list
@@ -115,10 +118,12 @@ post IDs for filtering - <code>limit</code> - Number of posts to display
 display: 0=type, 1=filter_1, 2=filter_2 (e.g., “0,1”) -
 <code>reset_button</code> - Show “Reset all filters” button (true/false)
 - <code>filter_title_0</code>, <code>filter_title_1</code>,
-<code>filter_title_2</code> - Custom labels for filter dropdowns -
-<code>layout</code> - Display layout: “list” (default), “cards”, or
-“images” (overlay cards) - <code>style</code>, <code>class</code>,
-<code>title</code> - Styling and heading options</p>
+<code>filter_title_2</code> - Custom labels for the filter dropdowns of
+this list. Without them: “Reference Type” and the filter names from
+<strong>References → Options</strong> - <code>layout</code> - Display
+layout: “list” (default), “cards”, or “images” (overlay cards) -
+<code>style</code>, <code>class</code>, <code>title</code> - Styling and
+heading options</p>
 <h4 id="list-of-reference-types-displayed-as-details-tags">List of
 reference types displayed as <code>&lt;details&gt;</code> tags:</h4>
 <pre><code>[jpkcom_acf_references_types id=&quot;3,7,21&quot; style=&quot;background:transparent;&quot; class=&quot;mb-5&quot; title=&quot;Types Headline&quot;]</code></pre>
@@ -133,3 +138,110 @@ all ACF fields of a post with Bootstrap 5 markup.</h4>
 group query. If empty, ‘current_post_type’ is used.</p>
 <div class="sourceCode" id="cb6"><pre
 class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>jpkcom_render_acf_fields()<span class="ot">;</span></span></code></pre></div>
+<p>Prints nothing while the post is password-protected and the visitor
+has not entered the password.</p>
+<h3 id="expired-references-since-1.3.0">Expired references (since
+1.3.0)</h3>
+<p>After its expiry date a reference is hidden from visitors. The date
+itself is the last day it is shown, in the time zone of your
+website.</p>
+<ul>
+<li><strong>Its page</strong> redirects to the archive, also when the
+reference has an external address. Users who can edit it still see the
+page; if it has an external address, only administrators do, and editors
+are sent to that address.</li>
+<li><strong>It is left out of</strong> the archive, the lists, the
+search of your website, the previous/next links on reference pages and
+the sitemaps of WordPress, Rank Math and Yoast SEO. Rank Math stores its
+sitemap; the plugin has the part with the references renewed once a
+day.</li>
+<li><strong>WordPress’ REST API</strong>
+(<code>/wp-json/wp/v2/references</code>) still returns it, because the
+editor and other tools work with it there. To take the text off the
+internet completely, set the reference to draft or private.</li>
+</ul>
+<h3
+id="unpublished-customers-locations-and-references-since-1.3.0">Unpublished
+customers, locations and references (since 1.3.0)</h3>
+<p>A reference shows only those of its customers and locations that are
+<strong>published</strong>. Drafts, private, pending, scheduled and
+trashed entries are left out on the website: on the reference page, in
+the archive and in the shortcodes, also in your theme’s own copies of
+the templates. The same applies to the list of references of a customer
+or location. The link itself stays stored and is still shown in the
+editor; as soon as the entry is published, it appears again.</p>
+<ul>
+<li>Editors and previews see the same as visitors. To check a reference
+with a new customer, publish the customer first.</li>
+<li>In your own code this applies to <code>get_field()</code> for the
+fields <code>reference_customer</code>, <code>reference_location</code>,
+<code>reference_customer_references</code> and
+<code>reference_location_references</code>: the list contains published
+posts only and can be empty. Read the stored IDs with
+<code>get_field( 'reference_customer', $post_id, false )</code>.</li>
+</ul>
+<h3
+id="password-protected-references-customers-and-locations-since-1.3.0">Password-protected
+references, customers and locations (since 1.3.0)</h3>
+<p>Set a password in the WordPress editor and the plugin hides the
+fields and the featured image of that reference, customer or location
+until the visitor has entered it.</p>
+<ul>
+<li><strong>Reference page:</strong> title, date and the password form.
+No redirect to an external address. An expired reference still redirects
+to the archive.</li>
+<li><strong><code>/references/</code> archive and
+<code>[jpkcom_acf_references_list]</code> in all layouts:</strong> title
+and date only. A visitor who uses the filter buttons does not find a
+protected reference, because its types are hidden too.</li>
+<li><strong>Protected customer or location on an open
+reference:</strong> its name stays visible with WordPress’ “Protected:”
+prefix.</li>
+<li><strong>One password for what belongs together:</strong> WordPress
+remembers only the last password a visitor entered. Give a reference and
+its customers and locations the same password.</li>
+<li><strong>Still visible:</strong> title, address (URL) and date, the
+types and filters in WordPress’ REST API
+(<code>/wp-json/wp/v2/references</code>), and uploaded files, including
+the featured image and the gallery: their address opens them without a
+password, and WordPress’ REST API lists them for everybody
+(<code>/wp-json/wp/v2/media</code>). A list limited by
+<code>type</code>, <code>filter_1</code>, <code>filter_2</code>,
+<code>customer</code> or <code>location</code> also contains the
+protected references that match, so it reveals that value.</li>
+<li><strong>No password needed:</strong> in the admin area, in AJAX,
+REST and XML-RPC requests for users who can edit the entry (on the
+website they need it too), and for WP-CLI and cron.</li>
+<li><strong>In your own templates:</strong> <code>get_field()</code>
+returns an empty value of the field’s type. Values you read unformatted
+(<code>get_field( $name, $id, false )</code>,
+<code>get_post_meta()</code>) and terms (<code>get_the_terms()</code>)
+are not covered: check <code>post_password_required()</code> yourself. A
+single template without <code>the_content()</code> gets the password
+form at the end of the page, if the theme calls
+<code>wp_footer()</code>; to place it yourself, use
+<code>echo get_the_password_form();</code>.</li>
+</ul>
+<p>To leave protected references out of the lists altogether:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>add_filter( <span class="st">&#39;jpkcom_acf_references_list_query_args&#39;</span><span class="ot">,</span> <span class="kw">function</span>( <span class="va">$args</span> ) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">$args</span>[<span class="st">&#39;has_password&#39;</span>] <span class="op">=</span> <span class="kw">false</span><span class="ot">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$args</span><span class="ot">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>} )<span class="ot">;</span></span></code></pre></div>
+<h3 id="notes-on-acf-pro-for-developers">Notes on ACF Pro for
+developers</h3>
+<ul>
+<li><strong>The lists of references on a customer or location</strong>
+(<code>reference_customer_references</code>,
+<code>reference_location_references</code>) can be incomplete. ACF fills
+them when a reference is saved, since 6.8.11 only if the user may edit
+that customer or location. The link stored in the reference is always
+complete: to find the references of a customer, query the field
+<code>reference_customer</code>, as the <code>customer</code> attribute
+of the shortcode does.</li>
+<li><strong>ACF’s own abilities</strong> (ACF Pro 6.8.13.1) are limited
+to administrators and return no contents of this plugin. Do not import
+the file in <code>.ht.acf-json/</code> into ACF on a live website: it
+registers the post types a second time, and ACF then offers abilities to
+create, change and delete references.</li>
+</ul>

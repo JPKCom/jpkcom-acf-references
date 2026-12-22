@@ -1,8 +1,9 @@
 <h3 id="prerequisites">Prerequisites</h3>
-<p>Before installing this plugin, ensure you have: - WordPress 6.9 or
+<p>Before installing this plugin, ensure you have: - WordPress 7.0 or
 higher - PHP 8.3 or higher - <a
 href="https://www.advancedcustomfields.com/">Advanced Custom Fields
-Pro</a> installed and activated - <a
+Pro</a> 6.8.11 or higher (6.8.13.1 or higher on WordPress 7.2+)
+installed and activated - <a
 href="https://wordpress.org/plugins/acf-quickedit-fields/">ACF Quick
 Edit Fields</a> installed and activated</p>
 <h3 id="method-1-upload-via-wordpress-admin-recommended">Method 1:
@@ -87,9 +88,12 @@ multisite network:</p>
 <li>Click <strong>Network Activate</strong> to enable on all sites, or
 activate individually per site</li>
 </ol>
+<p>Each site adds the addresses of the reference pages by itself on its
+next visit (since 1.3.0). If something else on the site removes them
+again, the plugin tries once a day.</p>
 <h3 id="troubleshooting-installation">Troubleshooting Installation</h3>
 <p><strong>Issue: Plugin fails to activate</strong> - Ensure PHP 8.3+
-and WordPress 6.9+ requirements are met - Check that ACF Pro is
+and WordPress 7.0+ requirements are met - Check that ACF Pro is
 installed and activated first</p>
 <p><strong>Issue: No References menu in admin</strong> - Verify the
 plugin is activated (not just installed) - Check for PHP errors in

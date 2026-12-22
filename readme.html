@@ -4,7 +4,7 @@
 https://github.com/JPKCom/jpkcom-acf-references<br />
 <strong>Description:</strong> Reference gallery with filter function
 plugin for ACF<br />
-<strong>Version:</strong> 1.2.5<br />
+<strong>Version:</strong> 1.3.0<br />
 <strong>Author:</strong> Jean Pierre Kolb <a href="mailto:jpk@jpkc.com"
 class="email">jpk@jpkc.com</a><br />
 <strong>Author URI:</strong> https://www.jpkc.com/<br />
@@ -16,7 +16,7 @@ acf-quickedit-fields<br />
 <strong>Tested up to:</strong> 7.2<br />
 <strong>Requires PHP:</strong> 8.3<br />
 <strong>Network:</strong> true<br />
-<strong>Stable tag:</strong> 1.2.5<br />
+<strong>Stable tag:</strong> 1.3.0<br />
 <strong>License:</strong> GPL-2.0-or-later<br />
 <strong>License URI:</strong>
 https://www.gnu.org/licenses/gpl-2.0.html<br />
@@ -66,7 +66,12 @@ navigation, and screen reader support throughout</li>
 to work:</p>
 <ul>
 <li><a href="https://www.advancedcustomfields.com/">Advanced Custom
-Fields Pro</a> (v6.0+)</li>
+Fields Pro</a> 6.8.11 or newer; on WordPress 7.2 and newer 6.8.13.1 or
+newer. With an older version the plugin keeps working and shows a notice
+on the Plugins and Updates screens: before 6.8.11 authors could link
+their own entry to an entry they are not allowed to edit, and before
+6.8.13.1 WordPress 7.2 permanently damages the links in text fields when
+an entry is saved</li>
 <li><a href="https://wordpress.org/plugins/acf-quickedit-fields/">ACF
 Quick Edit Fields</a> (for inline editing)</li>
 </ul>
@@ -123,10 +128,8 @@ href="https://jpkcom.github.io/jpkcom-acf-references/docs/">https://jpkcom.githu
 classes, hooks, and filters available in the plugin.</p>
 <h3 id="get-template-parts">Get Template Parts</h3>
 <div class="sourceCode" id="cb1"><pre
-class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Native WordPress:</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>get_template_part( <span class="st">&#39;jpkcom-acf-references/partials/reference/customer&#39;</span> )<span class="ot">;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">// Plugin:</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>jpkcom_acf_references_get_template_part( <span class="st">&#39;partials/reference/customer&#39;</span> )<span class="ot">;</span></span></code></pre></div>
+class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Your theme&#39;s copy, the mu-plugin override or the plugin&#39;s own file.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>jpkcom_acf_references_get_template_part( <span class="st">&#39;partials/reference/reference_customer&#39;</span> )<span class="ot">;</span></span></code></pre></div>
 <h3 id="shortcodes">Shortcodes</h3>
 <p>All shortcode attributes are optional.</p>
 <h4 id="reference-list-with-interactive-filter-functions">Reference list
@@ -144,10 +147,12 @@ post IDs for filtering - <code>limit</code> - Number of posts to display
 display: 0=type, 1=filter_1, 2=filter_2 (e.g., “0,1”) -
 <code>reset_button</code> - Show “Reset all filters” button (true/false)
 - <code>filter_title_0</code>, <code>filter_title_1</code>,
-<code>filter_title_2</code> - Custom labels for filter dropdowns -
-<code>layout</code> - Display layout: “list” (default), “cards”, or
-“images” (overlay cards) - <code>style</code>, <code>class</code>,
-<code>title</code> - Styling and heading options</p>
+<code>filter_title_2</code> - Custom labels for the filter dropdowns of
+this list. Without them: “Reference Type” and the filter names from
+<strong>References → Options</strong> - <code>layout</code> - Display
+layout: “list” (default), “cards”, or “images” (overlay cards) -
+<code>style</code>, <code>class</code>, <code>title</code> - Styling and
+heading options</p>
 <h4 id="list-of-reference-types-displayed-as-details-tags">List of
 reference types displayed as <code>&lt;details&gt;</code> tags:</h4>
 <pre><code>[jpkcom_acf_references_types id=&quot;3,7,21&quot; style=&quot;background:transparent;&quot; class=&quot;mb-5&quot; title=&quot;Types Headline&quot;]</code></pre>
@@ -162,6 +167,113 @@ all ACF fields of a post with Bootstrap 5 markup.</h4>
 group query. If empty, ‘current_post_type’ is used.</p>
 <div class="sourceCode" id="cb6"><pre
 class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>jpkcom_render_acf_fields()<span class="ot">;</span></span></code></pre></div>
+<p>Prints nothing while the post is password-protected and the visitor
+has not entered the password.</p>
+<h3 id="expired-references-since-1.3.0">Expired references (since
+1.3.0)</h3>
+<p>After its expiry date a reference is hidden from visitors. The date
+itself is the last day it is shown, in the time zone of your
+website.</p>
+<ul>
+<li><strong>Its page</strong> redirects to the archive, also when the
+reference has an external address. Users who can edit it still see the
+page; if it has an external address, only administrators do, and editors
+are sent to that address.</li>
+<li><strong>It is left out of</strong> the archive, the lists, the
+search of your website, the previous/next links on reference pages and
+the sitemaps of WordPress, Rank Math and Yoast SEO. Rank Math stores its
+sitemap; the plugin has the part with the references renewed once a
+day.</li>
+<li><strong>WordPress’ REST API</strong>
+(<code>/wp-json/wp/v2/references</code>) still returns it, because the
+editor and other tools work with it there. To take the text off the
+internet completely, set the reference to draft or private.</li>
+</ul>
+<h3
+id="unpublished-customers-locations-and-references-since-1.3.0">Unpublished
+customers, locations and references (since 1.3.0)</h3>
+<p>A reference shows only those of its customers and locations that are
+<strong>published</strong>. Drafts, private, pending, scheduled and
+trashed entries are left out on the website: on the reference page, in
+the archive and in the shortcodes, also in your theme’s own copies of
+the templates. The same applies to the list of references of a customer
+or location. The link itself stays stored and is still shown in the
+editor; as soon as the entry is published, it appears again.</p>
+<ul>
+<li>Editors and previews see the same as visitors. To check a reference
+with a new customer, publish the customer first.</li>
+<li>In your own code this applies to <code>get_field()</code> for the
+fields <code>reference_customer</code>, <code>reference_location</code>,
+<code>reference_customer_references</code> and
+<code>reference_location_references</code>: the list contains published
+posts only and can be empty. Read the stored IDs with
+<code>get_field( 'reference_customer', $post_id, false )</code>.</li>
+</ul>
+<h3
+id="password-protected-references-customers-and-locations-since-1.3.0">Password-protected
+references, customers and locations (since 1.3.0)</h3>
+<p>Set a password in the WordPress editor and the plugin hides the
+fields and the featured image of that reference, customer or location
+until the visitor has entered it.</p>
+<ul>
+<li><strong>Reference page:</strong> title, date and the password form.
+No redirect to an external address. An expired reference still redirects
+to the archive.</li>
+<li><strong><code>/references/</code> archive and
+<code>[jpkcom_acf_references_list]</code> in all layouts:</strong> title
+and date only. A visitor who uses the filter buttons does not find a
+protected reference, because its types are hidden too.</li>
+<li><strong>Protected customer or location on an open
+reference:</strong> its name stays visible with WordPress’ “Protected:”
+prefix.</li>
+<li><strong>One password for what belongs together:</strong> WordPress
+remembers only the last password a visitor entered. Give a reference and
+its customers and locations the same password.</li>
+<li><strong>Still visible:</strong> title, address (URL) and date, the
+types and filters in WordPress’ REST API
+(<code>/wp-json/wp/v2/references</code>), and uploaded files, including
+the featured image and the gallery: their address opens them without a
+password, and WordPress’ REST API lists them for everybody
+(<code>/wp-json/wp/v2/media</code>). A list limited by
+<code>type</code>, <code>filter_1</code>, <code>filter_2</code>,
+<code>customer</code> or <code>location</code> also contains the
+protected references that match, so it reveals that value.</li>
+<li><strong>No password needed:</strong> in the admin area, in AJAX,
+REST and XML-RPC requests for users who can edit the entry (on the
+website they need it too), and for WP-CLI and cron.</li>
+<li><strong>In your own templates:</strong> <code>get_field()</code>
+returns an empty value of the field’s type. Values you read unformatted
+(<code>get_field( $name, $id, false )</code>,
+<code>get_post_meta()</code>) and terms (<code>get_the_terms()</code>)
+are not covered: check <code>post_password_required()</code> yourself. A
+single template without <code>the_content()</code> gets the password
+form at the end of the page, if the theme calls
+<code>wp_footer()</code>; to place it yourself, use
+<code>echo get_the_password_form();</code>.</li>
+</ul>
+<p>To leave protected references out of the lists altogether:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>add_filter( <span class="st">&#39;jpkcom_acf_references_list_query_args&#39;</span><span class="ot">,</span> <span class="kw">function</span>( <span class="va">$args</span> ) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">$args</span>[<span class="st">&#39;has_password&#39;</span>] <span class="op">=</span> <span class="kw">false</span><span class="ot">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$args</span><span class="ot">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>} )<span class="ot">;</span></span></code></pre></div>
+<h3 id="notes-on-acf-pro-for-developers">Notes on ACF Pro for
+developers</h3>
+<ul>
+<li><strong>The lists of references on a customer or location</strong>
+(<code>reference_customer_references</code>,
+<code>reference_location_references</code>) can be incomplete. ACF fills
+them when a reference is saved, since 6.8.11 only if the user may edit
+that customer or location. The link stored in the reference is always
+complete: to find the references of a customer, query the field
+<code>reference_customer</code>, as the <code>customer</code> attribute
+of the shortcode does.</li>
+<li><strong>ACF’s own abilities</strong> (ACF Pro 6.8.13.1) are limited
+to administrators and return no contents of this plugin. Do not import
+the file in <code>.ht.acf-json/</code> into ACF on a live website: it
+registers the post types a second time, and ACF then offers abilities to
+create, change and delete references.</li>
+</ul>
 <h2 id="faq">FAQ</h2>
 <h3 id="why-do-i-need-advanced-custom-fields-pro">Why do I need Advanced
 Custom Fields Pro?</h3>
@@ -221,34 +333,34 @@ is active).</p>
 site-wide customization.</p>
 <h3 id="how-to-overwrite-functional-libraries">How to overwrite
 functional libraries?</h3>
-<div class="sourceCode" id="cb9"><pre
-class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Add new path for overwrites of functional libraries</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>add_filter( <span class="st">&#39;jpkcom_acfreferences_file_paths&#39;</span><span class="ot">,</span> <span class="kw">function</span>( <span class="va">$paths</span><span class="ot">,</span> <span class="va">$filename</span> ) {</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">array_unshift</span>( <span class="va">$paths</span><span class="ot">,</span> <span class="cn">WP_CONTENT_DIR</span> <span class="op">.</span> <span class="st">&#39;/custom-overrides/&#39;</span> <span class="op">.</span> <span class="va">$filename</span> )<span class="ot">;</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$paths</span><span class="ot">;</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>}<span class="ot">,</span> <span class="dv">10</span><span class="ot">,</span> <span class="dv">2</span> )<span class="ot">;</span></span></code></pre></div>
-<h3 id="how-to-overwrite-template-paths-programmatically">How to
-overwrite template paths programmatically?</h3>
 <div class="sourceCode" id="cb10"><pre
 class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Add a new path, for example from the child theme or custom directory</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Add new path for overwrites of functional libraries</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>add_filter( <span class="st">&#39;jpkcom_acf_references_template_paths&#39;</span><span class="ot">,</span> <span class="kw">function</span>( <span class="va">$paths</span><span class="ot">,</span> <span class="va">$template_name</span> ) {</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">array_unshift</span>( <span class="va">$paths</span><span class="ot">,</span> <span class="cn">WP_CONTENT_DIR</span> <span class="op">.</span> <span class="st">&#39;/custom-templates/jpkcom-acf-references/&#39;</span> <span class="op">.</span> <span class="va">$template_name</span> )<span class="ot">;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>add_filter( <span class="st">&#39;jpkcom_acfreferences_file_paths&#39;</span><span class="ot">,</span> <span class="kw">function</span>( <span class="va">$paths</span><span class="ot">,</span> <span class="va">$filename</span> ) {</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">array_unshift</span>( <span class="va">$paths</span><span class="ot">,</span> <span class="cn">WP_CONTENT_DIR</span> <span class="op">.</span> <span class="st">&#39;/custom-overrides/&#39;</span> <span class="op">.</span> <span class="va">$filename</span> )<span class="ot">;</span></span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$paths</span><span class="ot">;</span></span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>}<span class="ot">,</span> <span class="dv">10</span><span class="ot">,</span> <span class="dv">2</span> )<span class="ot">;</span></span></code></pre></div>
+<h3 id="how-to-overwrite-template-paths-programmatically">How to
+overwrite template paths programmatically?</h3>
 <div class="sourceCode" id="cb11"><pre
 class="sourceCode php"><code class="sourceCode php"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Last chance to dynamically overwrite template path</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Add a new path, for example from the child theme or custom directory</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>add_filter( <span class="st">&#39;jpkcom_acf_references_final_template&#39;</span><span class="ot">,</span> <span class="kw">function</span>( <span class="va">$template</span> ) {</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ( is_singular( <span class="st">&#39;reference&#39;</span> ) ) {</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="cn">WP_CONTENT_DIR</span> <span class="op">.</span> <span class="st">&#39;/special/single-reference-custom.php&#39;</span><span class="ot">;</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$template</span><span class="ot">;</span></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>add_filter( <span class="st">&#39;jpkcom_acf_references_template_paths&#39;</span><span class="ot">,</span> <span class="kw">function</span>( <span class="va">$paths</span><span class="ot">,</span> <span class="va">$template_name</span> ) {</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">array_unshift</span>( <span class="va">$paths</span><span class="ot">,</span> <span class="cn">WP_CONTENT_DIR</span> <span class="op">.</span> <span class="st">&#39;/custom-templates/jpkcom-acf-references/&#39;</span> <span class="op">.</span> <span class="va">$template_name</span> )<span class="ot">;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$paths</span><span class="ot">;</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>}<span class="ot">,</span> <span class="dv">10</span><span class="ot">,</span> <span class="dv">2</span> )<span class="ot">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Last chance to dynamically overwrite template path</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>add_filter( <span class="st">&#39;jpkcom_acf_references_final_template&#39;</span><span class="ot">,</span> <span class="kw">function</span>( <span class="va">$template</span> ) {</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ( is_singular( <span class="st">&#39;reference&#39;</span> ) ) {</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="cn">WP_CONTENT_DIR</span> <span class="op">.</span> <span class="st">&#39;/special/single-reference-custom.php&#39;</span><span class="ot">;</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$template</span><span class="ot">;</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
 <h3 id="how-do-plugin-updates-work">How do plugin updates work?</h3>
 <p>The plugin uses a secure GitHub-based update system. When a new
 version is released:</p>
@@ -284,8 +396,12 @@ Technologies: “WordPress”, “React”, “PHP”</p>
 <p><strong>Filter 1 &amp; Filter 2</strong> (reference-filter-1,
 reference-filter-2) - Custom dimensions: - Configure these for your
 specific needs (e.g., “Project Size”, “Technology Stack”, “Service
-Type”) - Both support hierarchical organization - Can be displayed and
-filtered independently</p>
+Type”) - Give them a name under <strong>References → Options → Filter
+Names</strong> (since 1.3.0). It is the heading on the reference page
+and the label in the lists; without a name both show “Filter 1” and
+“Filter 2”. With WPML the names can be translated under String
+Translation - Both support hierarchical organization - Can be displayed
+and filtered independently</p>
 <p>Display them with shortcodes:</p>
 <pre><code>[jpkcom_acf_references_types]
 [jpkcom_acf_references_filter_1]
@@ -295,11 +411,15 @@ interactive filtering work?</h3>
 <p>The interactive filter system provides instant client-side filtering
 without page reloads:</p>
 <p><strong>Features:</strong> - Dropdown controls for each taxonomy
-(type, filter 1, filter 2) - Multiple selections per filter (checkboxes
-in dropdown) - “OR” logic within a filter (show if ANY selected term
-matches) - “AND” logic between filters (show only if ALL filters match)
-- “Reset all filters” button to clear selections - “No results” message
-when no references match - Works with both list and card layouts</p>
+(type, filter 1, filter 2) - One term per filter; choosing another one
+replaces it - “AND” logic between filters (show only if ALL filters
+match) - “Reset all filters” button to clear selections - “No results”
+message when no references match - Works with all three layouts - The
+chosen filters are kept in the address bar: they survive a reload, and
+the address can be shared (since 1.3.0). The address belongs to the
+attributes of the shortcode: after you change them, an old link shows
+the complete list. With several filterable lists on a page it keeps the
+list that was used last</p>
 <p><strong>Example usage:</strong></p>
 <pre><code>[jpkcom_acf_references_list show_filters=&quot;true&quot; show_filter=&quot;0,1,2&quot; reset_button=&quot;true&quot; filter_title_0=&quot;Type&quot; filter_title_1=&quot;Category&quot; filter_title_2=&quot;Tech&quot; layout=&quot;cards&quot;]</code></pre>
 <p><strong>How it works technically:</strong> - All references load on
@@ -312,10 +432,10 @@ difference between the three layouts?</h3>
 <p>The <code>layout</code> attribute controls how references are
 displayed:</p>
 <p><strong>List Layout</strong> (<code>layout="list"</code>, default): -
-Compact view with title, excerpt, and metadata - Uses
+Compact view with title, date, type, customer and location - Uses
 <code>templates/shortcodes/partials/list-items.php</code> - Good for
-text-heavy reference lists - Smaller thumbnails or no images - Best for
-dense content with lots of references</p>
+text-heavy reference lists - No images and no short description - Best
+for dense content with lots of references</p>
 <p><strong>Cards Layout</strong> (<code>layout="cards"</code>): -
 Grid-based card display with larger images (16:9 format) - Uses
 <code>templates/shortcodes/partials/list-cards.php</code> - Better for
@@ -358,7 +478,9 @@ can redirect them:</p>
 </ol>
 <p>When enabled: - Visitors accessing <code>/references/</code> are
 redirected (HTTP 307) - Single reference pages remain accessible at
-<code>/references/post-slug/</code> - Useful if you only want references
+<code>/reference/post-slug/</code> - “Back to overview” and the
+breadcrumb on these pages link to your custom redirect URL. Without one
+they are left out (since 1.3.0) - Useful if you only want references
 displayed via shortcodes</p>
 <h3 id="how-do-image-galleries-work">How do image galleries work?</h3>
 <p>References can have image galleries with a professional lightbox
@@ -393,10 +515,11 @@ animation)</p>
 to all users.</p>
 <h2 id="installation">Installation</h2>
 <h3 id="prerequisites">Prerequisites</h3>
-<p>Before installing this plugin, ensure you have: - WordPress 6.9 or
+<p>Before installing this plugin, ensure you have: - WordPress 7.0 or
 higher - PHP 8.3 or higher - <a
 href="https://www.advancedcustomfields.com/">Advanced Custom Fields
-Pro</a> installed and activated - <a
+Pro</a> 6.8.11 or higher (6.8.13.1 or higher on WordPress 7.2+)
+installed and activated - <a
 href="https://wordpress.org/plugins/acf-quickedit-fields/">ACF Quick
 Edit Fields</a> installed and activated</p>
 <h3 id="method-1-upload-via-wordpress-admin-recommended">Method 1:
@@ -433,9 +556,9 @@ Releases page</a></li>
 </ol>
 <h3 id="method-3-github-clone-for-developers">Method 3: GitHub Clone
 (For Developers)</h3>
-<div class="sourceCode" id="cb15"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /path/to/wordpress/wp-content/plugins/</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/JPKCom/jpkcom-acf-references.git</span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /path/to/wordpress/wp-content/plugins/</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/JPKCom/jpkcom-acf-references.git</span></code></pre></div>
 <p>Then activate the plugin in the WordPress admin panel.</p>
 <h3 id="post-installation-steps">Post-Installation Steps</h3>
 <ol type="1">
@@ -481,9 +604,12 @@ multisite network:</p>
 <li>Click <strong>Network Activate</strong> to enable on all sites, or
 activate individually per site</li>
 </ol>
+<p>Each site adds the addresses of the reference pages by itself on its
+next visit (since 1.3.0). If something else on the site removes them
+again, the plugin tries once a day.</p>
 <h3 id="troubleshooting-installation">Troubleshooting Installation</h3>
 <p><strong>Issue: Plugin fails to activate</strong> - Ensure PHP 8.3+
-and WordPress 6.9+ requirements are met - Check that ACF Pro is
+and WordPress 7.0+ requirements are met - Check that ACF Pro is
 installed and activated first</p>
 <p><strong>Issue: No References menu in admin</strong> - Verify the
 plugin is activated (not just installed) - Check for PHP errors in
@@ -503,7 +629,131 @@ published (not draft) - Ensure the correct taxonomy slug is used -
 Confirm <code>show_filter</code> attribute includes the correct filter
 indexes (0, 1, or 2)</p>
 <h2 id="changelog">Changelog</h2>
-<h3 id="section">1.2.5</h3>
+<h3 id="section">1.3.0</h3>
+<ul>
+<li>Security: the password of a password-protected reference now
+protects its fields and its images. Until now WordPress asked for the
+password only in place of the content: short description, gallery,
+customer, location, year and the featured image were shown to everybody,
+on the reference page as well as in the archive and in the lists, and a
+reference with an external address sent visitors there. Without the
+password a visitor now sees the title and the password form, and in
+lists the title and the date only. This also works in themes that have
+their own copies of the templates. Protected customers and locations
+hide their details in the same way. The image files themselves are not
+protected: their address opens them without a password, as for every
+uploaded file. If your site has password-protected references, please
+update</li>
+<li>Changed: on the website editors and administrators need the password
+of a protected reference too, as for every other WordPress post. Nothing
+changes in the WordPress admin area</li>
+<li>Changed: customers and locations that are not published no longer
+appear on the website. Until now a customer or location that was a
+draft, private, pending or scheduled was still shown on every reference
+linked to it. <strong>If a customer or location is missing after the
+update, it is not published: open it and publish it.</strong> The link
+is not lost, and nothing changes in the editor</li>
+<li>Changed: the page of an entry in the embed format
+(<code>/embed/</code>, which other websites show as a preview) is
+WordPress’ own small card again. Until now it contained the complete
+reference page</li>
+<li>Changed: the <code>jpkcom_acf_references_final_template</code>
+filter now also runs for the single and archive pages of this plugin, as
+the README always described. Until now it was skipped exactly there.
+<strong>If your site contains code for this filter that never had an
+effect, check it before you update</strong></li>
+<li>Changed: an expired reference no longer appears in the sitemaps
+(WordPress, Rank Math, Yoast SEO), in the search of your website or in
+the previous/next links. Until now these led visitors to a page that
+only redirects to the archive. WordPress’ REST API still returns it,
+because the editor needs it there</li>
+<li>Changed: an expired reference with an external address now leads to
+the archive, like every other expired reference. Until now it still sent
+visitors to the external address</li>
+<li>Changed: when the archive is disabled, “Back to overview” and the
+breadcrumb on reference pages lead to the redirect URL from the options.
+Without one the link is left out. Until now both led to the disabled
+archive</li>
+<li>Changed: a list of references inside a short description is no
+longer shown inside the cards of <code>layout="cards"</code>, which
+print that description. Such a list called itself without end and took
+the archive, the lists and the reference page down with a memory
+error</li>
+<li>Changed: a reference whose external address is an e-mail address or
+a phone number (<code>mailto:</code>, <code>tel:</code>) shows its page.
+Until now it sent visitors to an address on your website that does not
+exist</li>
+<li>Changed: for the abilities, password-protected references do not
+exist any more: they are left out of totals, counts, filters and search.
+Until now a logged-in user could find out through the search which words
+a protected reference contains. A customer or location that is not
+published or has a password is answered like an ID that does not exist.
+Relative external addresses are returned complete, and
+<code>archive_url</code> is empty when the archive is disabled</li>
+<li>Added: names for the two free filters under <strong>References →
+Options → Filter Names</strong>. They replace the headings “Filter 1”
+and “Filter 2” on the reference pages and the labels in the lists.
+Without a name nothing changes</li>
+<li>Fixed: the filters chosen in a list were lost on reload and in
+shared links, although the address contained them. Clearing the filters
+also removed everything after the <code>?</code> from the address, for
+example the language. If your theme has its own copy of
+<code>shortcodes/list.php</code>, take over the new ID
+(<code>$list_id</code>) from the plugin’s file; until then the copy
+behaves as before</li>
+<li>Fixed: screen readers announced the filters in English on websites
+in other languages, and the filter menus had no name</li>
+<li>Fixed: without ACF Pro the reference pages, the archive and pages
+with the list shortcode stopped with an error. The pages now use your
+theme’s template and the shortcode prints nothing</li>
+<li>Fixed: with <code>WP_DEBUG</code> switched on, parts of the pages
+were missing: templates of your theme that load the plugin’s partials
+stayed empty there, and the shortcodes used a reduced layout or showed
+nothing</li>
+<li>Fixed: on a multisite network the reference pages of all sites but
+one answered 404 after the network activation, until somebody saved the
+permalinks on each site. Every site now repairs this itself, also sites
+that have been affected for a long time</li>
+<li>Fixed: with WPML, finishing a translation copied hidden data of
+other plugins from the original into the translation, for example its
+SEO title, and could damage it. Only the field keys of ACF are copied
+now. Data that was copied before stays as it is</li>
+<li>Fixed: <code>jpkcom_render_acf_fields()</code> stopped the page with
+an error for fields that return terms, posts or users. It now shows
+their names</li>
+<li>Removed: the function <code>acf_get_field_label()</code>, whose name
+belongs to ACF. The plugin never used it; use
+<code>jpkcom_get_acf_field_label()</code></li>
+<li>Added: a notice on the Plugins and Updates screens when ACF Pro is
+older than 6.8.11, or older than 6.8.13.1 on WordPress 7.2. Older
+versions let authors link entries they are not allowed to edit, and on
+WordPress 7.2 they permanently damage links in text fields when an entry
+is saved. The plugin itself keeps working</li>
+<li>Docs: ACF Pro 6.8.11 and WordPress 7.0 are named as the minimum; the
+example for template parts with <code>get_template_part()</code> is
+gone, because that function never found the plugin’s own files. The
+descriptions of the filters (one term per filter), of the list layout
+(no images, no description) and of the address of a reference
+(<code>/reference/…</code>) are corrected</li>
+<li>Fixed: every JPKCom plugin looked up the address of the update
+server on every page view. That normally takes milliseconds, but while
+the name service (DNS) of the server did not answer, each plugin delayed
+every page by up to ten seconds. The lookup now only happens when
+updates are actually requested (updater 1.5.2)</li>
+<li>Fixed: after a failed request to the update server, “View details”
+and a clicked update of a JPKCom plugin were refused for up to an hour
+with a message about a failed security verification, and
+<code>wp plugin update &lt;plugin&gt;</code> answered “already updated”.
+All three now ask the server again, and say that the update information
+is not available if that is the reason;
+<code>wp plugin update &lt;plugin&gt;</code> then ends with an error
+(exit code 1) instead of success. The checksum check of every package is
+unchanged</li>
+<li>Added: “Check again” on the Updates screen now also asks for new
+versions of the JPKCom plugins. Until now a new release could take up to
+30 hours to appear there</li>
+</ul>
+<h3 id="section-1">1.2.5</h3>
 <ul>
 <li>Fixed: after activating the plugin the reference pages (single
 references, the archive, locations and customers) answered 404 until the
@@ -535,7 +785,7 @@ release package, which would have replaced the working tree. WordPress
 <li>Changed: <code>Tested up to</code> raised to WordPress 7.2 (tested
 against 7.2-RC6), and tested with WP-CLI 3.0.1</li>
 </ul>
-<h3 id="section-1">1.2.4</h3>
+<h3 id="section-2">1.2.4</h3>
 <ul>
 <li>Added: updates for inactive JPKCom plugins. WordPress never runs the
 code of a deactivated plugin, so its own updater never ran and it was
@@ -558,14 +808,14 @@ the renamed folder. Update information is fetched only for users who can
 update plugins, in WordPress’s update cron and in WP-CLI, never for
 anonymous visitors</li>
 </ul>
-<h3 id="section-2">1.2.3</h3>
+<h3 id="section-3">1.2.3</h3>
 <ul>
 <li>Added: a plugin icon. The update manifest now points WordPress to
 the JPKCom logo, so the Updates screen (Dashboard → Updates) shows it
 next to this plugin instead of the generic pattern wordpress.org
 generates from the slug</li>
 </ul>
-<h3 id="section-3">1.2.2</h3>
+<h3 id="section-4">1.2.2</h3>
 <ul>
 <li>Security: the plugin header now carries
 <code>Update URI: https://github.com/JPKCom/jpkcom-acf-references</code>.
@@ -584,7 +834,7 @@ GitHub release and verifies its SHA-256 before running it, instead of
 executing whatever phpdoc.org serves that day. No effect on the shipped
 plugin</li>
 </ul>
-<h3 id="section-4">1.2.1</h3>
+<h3 id="section-5">1.2.1</h3>
 <ul>
 <li>Fixed: two 1.2.0 release notes described
 <code>includes/references-data.php</code> as the single home of the
@@ -603,7 +853,7 @@ corrected and marked, and the developer documentation now records that a
 change to the rule has to be made in both files until the shortcode is
 moved over. No behaviour is affected</li>
 </ul>
-<h3 id="section-5">1.2.0</h3>
+<h3 id="section-6">1.2.0</h3>
 <ul>
 <li>Added: three read-only WordPress Abilities —
 <code>jpkcom-acf-references/list-filters</code>,
@@ -642,7 +892,7 @@ itself</li>
 <code>unknown</code>, rather than quietly returning everything. A filter
 that is partly recognisable still narrows by the part that was</li>
 </ul>
-<h3 id="section-6">1.1.3</h3>
+<h3 id="section-7">1.1.3</h3>
 <ul>
 <li>Changed: the update manifest generator now defaults a missing
 <code>Network:</code> header to false instead of true, matching
@@ -656,7 +906,7 @@ repository are now English throughout, and the developer notes in
 <code>CLAUDE.md</code> were translated and trimmed. No effect on the
 shipped plugin</li>
 </ul>
-<h3 id="section-7">1.1.2</h3>
+<h3 id="section-8">1.1.2</h3>
 <ul>
 <li>Changed: <code>Tested up to</code> raised to WordPress 7.1</li>
 <li>Changed: the bundled updater’s runtime floor now matches the
@@ -670,14 +920,14 @@ and <code>tested</code> now say 6.9 and 7.1. They only apply when the
 README metadata cannot be read, but a stale fallback would have
 published a minimum the plugin no longer supports</li>
 </ul>
-<h3 id="section-8">1.1.1</h3>
+<h3 id="section-9">1.1.1</h3>
 <ul>
 <li>Changed: the plugin banners
 (<code>assets/banner-1544x500.avif</code>,
 <code>assets/banner-772x250.avif</code>) are now a plain
 <code>#3c4955</code> surface with no lettering</li>
 </ul>
-<h3 id="section-9">1.1.0</h3>
+<h3 id="section-10">1.1.0</h3>
 <ul>
 <li>Changed: the three taxonomy filters of the list shortcode use
 <code>tax_query</code> instead of <code>meta_query</code> with
@@ -701,7 +951,7 @@ which WPML rewrites to the current language</li>
 <code>filter_1</code> and <code>filter_2</code> now produce no filter
 rather than one that matches nothing</li>
 </ul>
-<h3 id="section-10">1.0.9</h3>
+<h3 id="section-11">1.0.9</h3>
 <ul>
 <li><strong>Fixed:</strong> reference expiry was compared against the
 UTC date. WordPress sets the PHP timezone to UTC, so
@@ -725,7 +975,7 @@ the shortcode filters can move from unindexed <code>meta_query</code> +
 regression guards so neither the UTC date form nor a role-as-capability
 check can return unnoticed. Run in CI on every pull request</li>
 </ul>
-<h3 id="section-11">1.0.8</h3>
+<h3 id="section-12">1.0.8</h3>
 <ul>
 <li>Security: update packages are now verified <em>before</em>
 installation — the verified file is handed to WordPress instead of being
@@ -752,21 +1002,21 @@ check, YAML validation, action-pinning guard)</li>
 <li>Housekeeping: removed an unused <code>messages.mo</code> from the
 release package</li>
 </ul>
-<h3 id="section-12">1.0.7</h3>
+<h3 id="section-13">1.0.7</h3>
 <ul>
 <li>Fixed a leftover duplicate logo call in the reference customer
 partial that passed the ACF field array where an attachment ID is
 expected, which could render an unrelated image before every customer
 logo</li>
 </ul>
-<h3 id="section-13">1.0.6</h3>
+<h3 id="section-14">1.0.6</h3>
 <ul>
 <li>Raised the minimum WordPress version to 6.9 and “Tested up to” to
 WordPress 7.0</li>
 <li>Switched license metadata to the SPDX identifier
 <code>GPL-2.0-or-later</code> with the HTTPS license URI</li>
 </ul>
-<h3 id="section-14">1.0.5</h3>
+<h3 id="section-15">1.0.5</h3>
 <ul>
 <li>Security: updater prefers an exact match against the manifest
 <code>download_url</code> over the slug heuristic, so a tampered
@@ -783,7 +1033,7 @@ completing the <code>no_update</code> transient entry
 (<code>new_version</code>, <code>package</code>, <code>tested</code>,
 <code>requires_php</code>)</li>
 </ul>
-<h3 id="section-15">1.0.4</h3>
+<h3 id="section-16">1.0.4</h3>
 <ul>
 <li>Fixed pagination layout not wrapping on small screens or with long
 post titles</li>
@@ -797,22 +1047,22 @@ post titles</li>
 <code>esc_attr()</code>, <code>get_post_type_archive_link()</code> →
 <code>esc_url()</code></li>
 </ul>
-<h3 id="section-16">1.0.3</h3>
+<h3 id="section-17">1.0.3</h3>
 <ul>
 <li>Fixed updater checksum verification failing on manual ZIP uploads
 (local file paths mistaken for URLs)</li>
 <li>Fixed release ZIP missing top-level directory, causing WordPress to
 not recognize plugin updates</li>
 </ul>
-<h3 id="section-17">1.0.2</h3>
+<h3 id="section-18">1.0.2</h3>
 <ul>
 <li>Added check for “SitePress” class</li>
 </ul>
-<h3 id="section-18">1.0.1</h3>
+<h3 id="section-19">1.0.1</h3>
 <ul>
 <li>Fix for incorrect database content caused by WPML</li>
 </ul>
-<h3 id="section-19">1.0.0</h3>
+<h3 id="section-20">1.0.0</h3>
 <ul>
 <li>Initial Release</li>
 </ul>

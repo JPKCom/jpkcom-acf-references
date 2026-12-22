@@ -3,7 +3,7 @@
 **Plugin Name:** JPKCom ACF References  
 **Plugin URI:** https://github.com/JPKCom/jpkcom-acf-references  
 **Description:** Reference gallery with filter function plugin for ACF  
-**Version:** 1.2.5  
+**Version:** 1.3.0  
 **Author:** Jean Pierre Kolb <jpk@jpkc.com>  
 **Author URI:** https://www.jpkc.com/  
 **Contributors:** JPKCom  
@@ -13,7 +13,7 @@
 **Tested up to:** 7.2  
 **Requires PHP:** 8.3  
 **Network:** true  
-**Stable tag:** 1.2.5  
+**Stable tag:** 1.3.0  
 **License:** GPL-2.0-or-later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 **Text Domain:** jpkcom-acf-references  
@@ -46,7 +46,7 @@ A plugin to provide a reference gallery with filter function tool for ACF Pro.
 
 The following plugins are **required** for this plugin to work:
 
-- [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/) (v6.0+)
+- [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/) 6.8.11 or newer; on WordPress 7.2 and newer 6.8.13.1 or newer. With an older version the plugin keeps working and shows a notice on the Plugins and Updates screens: before 6.8.11 authors could link their own entry to an entry they are not allowed to edit, and before 6.8.13.1 WordPress 7.2 permanently damages the links in text fields when an entry is saved
 - [ACF Quick Edit Fields](https://wordpress.org/plugins/acf-quickedit-fields/) (for inline editing)
 
 **Optional:**
@@ -78,10 +78,8 @@ The documentation includes detailed information about all functions, classes, ho
 ### Get Template Parts
 
 ```php
-// Native WordPress:
-get_template_part( 'jpkcom-acf-references/partials/reference/customer' );
-// Plugin:
-jpkcom_acf_references_get_template_part( 'partials/reference/customer' );
+// Your theme's copy, the mu-plugin override or the plugin's own file.
+jpkcom_acf_references_get_template_part( 'partials/reference/reference_customer' );
 ```
 
 ### Shortcodes
@@ -106,7 +104,7 @@ All shortcode attributes are optional.
 - `show_filters` - Enable interactive filter dropdowns (true/false)
 - `show_filter` - CSV of filter indexes to display: 0=type, 1=filter_1, 2=filter_2 (e.g., "0,1")
 - `reset_button` - Show "Reset all filters" button (true/false)
-- `filter_title_0`, `filter_title_1`, `filter_title_2` - Custom labels for filter dropdowns
+- `filter_title_0`, `filter_title_1`, `filter_title_2` - Custom labels for the filter dropdowns of this list. Without them: "Reference Type" and the filter names from **References → Options**
 - `layout` - Display layout: "list" (default), "cards", or "images" (overlay cards)
 - `style`, `class`, `title` - Styling and heading options
 
@@ -130,6 +128,76 @@ All shortcode attributes are optional.
 ```php
 jpkcom_render_acf_fields();
 ```
+
+Prints nothing while the post is password-protected and the visitor has not entered the password.
+
+### Expired references (since 1.3.0)
+
+After its expiry date a reference is hidden from visitors. The date itself is the last day it is shown, in the time zone of
+your website.
+
+- **Its page** redirects to the archive, also when the reference has an external address. Users who can edit it still see
+  the page; if it has an external address, only administrators do, and editors are sent to that address.
+- **It is left out of** the archive, the lists, the search of your website, the previous/next links on reference pages and
+  the sitemaps of WordPress, Rank Math and Yoast SEO. Rank Math stores its sitemap; the plugin has the part with the
+  references renewed once a day.
+- **WordPress' REST API** (`/wp-json/wp/v2/references`) still returns it, because the editor and other tools work with it
+  there. To take the text off the internet completely, set the reference to draft or private.
+
+### Unpublished customers, locations and references (since 1.3.0)
+
+A reference shows only those of its customers and locations that are **published**. Drafts, private, pending, scheduled
+and trashed entries are left out on the website: on the reference page, in the archive and in the shortcodes, also in
+your theme's own copies of the templates. The same applies to the list of references of a customer or location. The link
+itself stays stored and is still shown in the editor; as soon as the entry is published, it appears again.
+
+- Editors and previews see the same as visitors. To check a reference with a new customer, publish the customer first.
+- In your own code this applies to `get_field()` for the fields `reference_customer`, `reference_location`,
+  `reference_customer_references` and `reference_location_references`: the list contains published posts only and can be
+  empty. Read the stored IDs with `get_field( 'reference_customer', $post_id, false )`.
+
+### Password-protected references, customers and locations (since 1.3.0)
+
+Set a password in the WordPress editor and the plugin hides the fields and the featured image of that reference,
+customer or location until the visitor has entered it.
+
+- **Reference page:** title, date and the password form. No redirect to an external address. An expired reference still
+  redirects to the archive.
+- **`/references/` archive and `[jpkcom_acf_references_list]` in all layouts:** title and date only. A visitor who uses
+  the filter buttons does not find a protected reference, because its types are hidden too.
+- **Protected customer or location on an open reference:** its name stays visible with WordPress' "Protected:" prefix.
+- **One password for what belongs together:** WordPress remembers only the last password a visitor entered. Give a
+  reference and its customers and locations the same password.
+- **Still visible:** title, address (URL) and date, the types and filters in WordPress' REST API
+  (`/wp-json/wp/v2/references`), and uploaded files, including the featured image and the gallery: their address opens
+  them without a password, and WordPress' REST API lists them for everybody (`/wp-json/wp/v2/media`). A list limited
+  by `type`, `filter_1`, `filter_2`, `customer` or `location` also contains the protected references that match, so it
+  reveals that value.
+- **No password needed:** in the admin area, in AJAX, REST and XML-RPC requests for users who can edit the entry (on the
+  website they need it too), and for WP-CLI and cron.
+- **In your own templates:** `get_field()` returns an empty value of the field's type. Values you read unformatted
+  (`get_field( $name, $id, false )`, `get_post_meta()`) and terms (`get_the_terms()`) are not covered: check
+  `post_password_required()` yourself. A single template without `the_content()` gets the password form at the end of the
+  page, if the theme calls `wp_footer()`; to place it yourself, use `echo get_the_password_form();`.
+
+To leave protected references out of the lists altogether:
+
+```php
+add_filter( 'jpkcom_acf_references_list_query_args', function( $args ) {
+    $args['has_password'] = false;
+    return $args;
+} );
+```
+
+### Notes on ACF Pro for developers
+
+- **The lists of references on a customer or location** (`reference_customer_references`, `reference_location_references`)
+  can be incomplete. ACF fills them when a reference is saved, since 6.8.11 only if the user may edit that customer or
+  location. The link stored in the reference is always complete: to find the references of a customer, query the field
+  `reference_customer`, as the `customer` attribute of the shortcode does.
+- **ACF's own abilities** (ACF Pro 6.8.13.1) are limited to administrators and return no contents of this plugin. Do not
+  import the file in `.ht.acf-json/` into ACF on a live website: it registers the post types a second time, and ACF then
+  offers abilities to create, change and delete references.
 
 ## FAQ
 
@@ -253,6 +321,7 @@ The plugin provides three taxonomy systems for organizing references:
 
 **Filter 1 & Filter 2** (reference-filter-1, reference-filter-2) - Custom dimensions:
 - Configure these for your specific needs (e.g., "Project Size", "Technology Stack", "Service Type")
+- Give them a name under **References → Options → Filter Names** (since 1.3.0). It is the heading on the reference page and the label in the lists; without a name both show "Filter 1" and "Filter 2". With WPML the names can be translated under String Translation
 - Both support hierarchical organization
 - Can be displayed and filtered independently
 
@@ -269,12 +338,12 @@ The interactive filter system provides instant client-side filtering without pag
 
 **Features:**
 - Dropdown controls for each taxonomy (type, filter 1, filter 2)
-- Multiple selections per filter (checkboxes in dropdown)
-- "OR" logic within a filter (show if ANY selected term matches)
+- One term per filter; choosing another one replaces it
 - "AND" logic between filters (show only if ALL filters match)
 - "Reset all filters" button to clear selections
 - "No results" message when no references match
-- Works with both list and card layouts
+- Works with all three layouts
+- The chosen filters are kept in the address bar: they survive a reload, and the address can be shared (since 1.3.0). The address belongs to the attributes of the shortcode: after you change them, an old link shows the complete list. With several filterable lists on a page it keeps the list that was used last
 
 **Example usage:**
 ```
@@ -293,10 +362,10 @@ The interactive filter system provides instant client-side filtering without pag
 The `layout` attribute controls how references are displayed:
 
 **List Layout** (`layout="list"`, default):
-- Compact view with title, excerpt, and metadata
+- Compact view with title, date, type, customer and location
 - Uses `templates/shortcodes/partials/list-items.php`
 - Good for text-heavy reference lists
-- Smaller thumbnails or no images
+- No images and no short description
 - Best for dense content with lots of references
 
 **Cards Layout** (`layout="cards"`):
@@ -353,7 +422,8 @@ If you don't want visitors to access `/references/`, you can redirect them:
 
 When enabled:
 - Visitors accessing `/references/` are redirected (HTTP 307)
-- Single reference pages remain accessible at `/references/post-slug/`
+- Single reference pages remain accessible at `/reference/post-slug/`
+- "Back to overview" and the breadcrumb on these pages link to your custom redirect URL. Without one they are left out (since 1.3.0)
 - Useful if you only want references displayed via shortcodes
 
 ### How do image galleries work?
@@ -399,9 +469,9 @@ This ensures the filtering is both visually engaging and accessible to all users
 ### Prerequisites
 
 Before installing this plugin, ensure you have:
-- WordPress 6.9 or higher
+- WordPress 7.0 or higher
 - PHP 8.3 or higher
-- [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/) installed and activated
+- [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/) 6.8.11 or higher (6.8.13.1 or higher on WordPress 7.2+) installed and activated
 - [ACF Quick Edit Fields](https://wordpress.org/plugins/acf-quickedit-fields/) installed and activated
 
 ### Method 1: Upload via WordPress Admin (Recommended)
@@ -461,10 +531,13 @@ This plugin is **network-compatible**. To install on a multisite network:
 2. Go to **Network Admin → Plugins**
 3. Click **Network Activate** to enable on all sites, or activate individually per site
 
+Each site adds the addresses of the reference pages by itself on its next visit (since 1.3.0). If something else on the site
+removes them again, the plugin tries once a day.
+
 ### Troubleshooting Installation
 
 **Issue: Plugin fails to activate**
-- Ensure PHP 8.3+ and WordPress 6.9+ requirements are met
+- Ensure PHP 8.3+ and WordPress 7.0+ requirements are met
 - Check that ACF Pro is installed and activated first
 
 **Issue: No References menu in admin**
@@ -489,6 +562,33 @@ This plugin is **network-compatible**. To install on a multisite network:
 
 
 ## Changelog
+
+### 1.3.0
+* Security: the password of a password-protected reference now protects its fields and its images. Until now WordPress asked for the password only in place of the content: short description, gallery, customer, location, year and the featured image were shown to everybody, on the reference page as well as in the archive and in the lists, and a reference with an external address sent visitors there. Without the password a visitor now sees the title and the password form, and in lists the title and the date only. This also works in themes that have their own copies of the templates. Protected customers and locations hide their details in the same way. The image files themselves are not protected: their address opens them without a password, as for every uploaded file. If your site has password-protected references, please update
+* Changed: on the website editors and administrators need the password of a protected reference too, as for every other WordPress post. Nothing changes in the WordPress admin area
+* Changed: customers and locations that are not published no longer appear on the website. Until now a customer or location that was a draft, private, pending or scheduled was still shown on every reference linked to it. **If a customer or location is missing after the update, it is not published: open it and publish it.** The link is not lost, and nothing changes in the editor
+* Changed: the page of an entry in the embed format (`/embed/`, which other websites show as a preview) is WordPress' own small card again. Until now it contained the complete reference page
+* Changed: the `jpkcom_acf_references_final_template` filter now also runs for the single and archive pages of this plugin, as the README always described. Until now it was skipped exactly there. **If your site contains code for this filter that never had an effect, check it before you update**
+* Changed: an expired reference no longer appears in the sitemaps (WordPress, Rank Math, Yoast SEO), in the search of your website or in the previous/next links. Until now these led visitors to a page that only redirects to the archive. WordPress' REST API still returns it, because the editor needs it there
+* Changed: an expired reference with an external address now leads to the archive, like every other expired reference. Until now it still sent visitors to the external address
+* Changed: when the archive is disabled, "Back to overview" and the breadcrumb on reference pages lead to the redirect URL from the options. Without one the link is left out. Until now both led to the disabled archive
+* Changed: a list of references inside a short description is no longer shown inside the cards of `layout="cards"`, which print that description. Such a list called itself without end and took the archive, the lists and the reference page down with a memory error
+* Changed: a reference whose external address is an e-mail address or a phone number (`mailto:`, `tel:`) shows its page. Until now it sent visitors to an address on your website that does not exist
+* Changed: for the abilities, password-protected references do not exist any more: they are left out of totals, counts, filters and search. Until now a logged-in user could find out through the search which words a protected reference contains. A customer or location that is not published or has a password is answered like an ID that does not exist. Relative external addresses are returned complete, and `archive_url` is empty when the archive is disabled
+* Added: names for the two free filters under **References → Options → Filter Names**. They replace the headings "Filter 1" and "Filter 2" on the reference pages and the labels in the lists. Without a name nothing changes
+* Fixed: the filters chosen in a list were lost on reload and in shared links, although the address contained them. Clearing the filters also removed everything after the `?` from the address, for example the language. If your theme has its own copy of `shortcodes/list.php`, take over the new ID (`$list_id`) from the plugin's file; until then the copy behaves as before
+* Fixed: screen readers announced the filters in English on websites in other languages, and the filter menus had no name
+* Fixed: without ACF Pro the reference pages, the archive and pages with the list shortcode stopped with an error. The pages now use your theme's template and the shortcode prints nothing
+* Fixed: with `WP_DEBUG` switched on, parts of the pages were missing: templates of your theme that load the plugin's partials stayed empty there, and the shortcodes used a reduced layout or showed nothing
+* Fixed: on a multisite network the reference pages of all sites but one answered 404 after the network activation, until somebody saved the permalinks on each site. Every site now repairs this itself, also sites that have been affected for a long time
+* Fixed: with WPML, finishing a translation copied hidden data of other plugins from the original into the translation, for example its SEO title, and could damage it. Only the field keys of ACF are copied now. Data that was copied before stays as it is
+* Fixed: `jpkcom_render_acf_fields()` stopped the page with an error for fields that return terms, posts or users. It now shows their names
+* Removed: the function `acf_get_field_label()`, whose name belongs to ACF. The plugin never used it; use `jpkcom_get_acf_field_label()`
+* Added: a notice on the Plugins and Updates screens when ACF Pro is older than 6.8.11, or older than 6.8.13.1 on WordPress 7.2. Older versions let authors link entries they are not allowed to edit, and on WordPress 7.2 they permanently damage links in text fields when an entry is saved. The plugin itself keeps working
+* Docs: ACF Pro 6.8.11 and WordPress 7.0 are named as the minimum; the example for template parts with `get_template_part()` is gone, because that function never found the plugin's own files. The descriptions of the filters (one term per filter), of the list layout (no images, no description) and of the address of a reference (`/reference/…`) are corrected
+* Fixed: every JPKCom plugin looked up the address of the update server on every page view. That normally takes milliseconds, but while the name service (DNS) of the server did not answer, each plugin delayed every page by up to ten seconds. The lookup now only happens when updates are actually requested (updater 1.5.2)
+* Fixed: after a failed request to the update server, "View details" and a clicked update of a JPKCom plugin were refused for up to an hour with a message about a failed security verification, and `wp plugin update <plugin>` answered "already updated". All three now ask the server again, and say that the update information is not available if that is the reason; `wp plugin update <plugin>` then ends with an error (exit code 1) instead of success. The checksum check of every package is unchanged
+* Added: "Check again" on the Updates screen now also asks for new versions of the JPKCom plugins. Until now a new release could take up to 30 hours to appear there
 
 ### 1.2.5
 * Fixed: after activating the plugin the reference pages (single references, the archive, locations and customers) answered 404 until the permalinks were saved by hand: nothing rebuilt the rewrite rules once the post types were registered (measured on WordPress 7.2-RC6 with WP-CLI 2.12 and 3.0.1; not new in 7.2). The activation now has them rebuilt once on the next request, when every post type and taxonomy is registered, and the deactivation removes the plugin's post types and taxonomies before rebuilding, so their rules no longer stay behind. Requests that arrive in parallel right after the activation get the new rules too: they each rebuild them until the first request has written them, and a WordPress quirk that left such a request on the old rules (its option cache is not refreshed when another request has just written the same rules) is handled. Measured: 31 of 40 parallel first requests answered 404 without this, 0 of 40 with it
