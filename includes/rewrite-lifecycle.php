@@ -119,8 +119,9 @@ if ( ! function_exists( 'jpkcom_acfreferences_rewrite_rule_missing' ) ) {
 			return false;
 		}
 
+		// preg_index(): `$matches[1]` while core rebuilds the rules, `$1` here.
 		$own = array_search(
-			'index.php?reference=$matches[1]&page=$matches[2]',
+			'index.php?reference=' . $wp_rewrite->preg_index( 1 ) . '&page=' . $wp_rewrite->preg_index( 2 ),
 			$wp_rewrite->generate_rewrite_rules( $struct['struct'], $struct['ep_mask'], $struct['paged'], $struct['feed'], $struct['forcomments'], $struct['walk_dirs'], $struct['endpoints'] ),
 			true
 		);
