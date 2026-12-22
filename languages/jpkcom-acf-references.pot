@@ -92,10 +92,6 @@ msgstr ""
 msgid "Human-readable term name. Locale-dependent, and not valid as filter input."
 msgstr ""
 
-#: includes/abilities.php:1518
-msgid "Number of posts carrying this term across the whole site. NOT narrowed by any other filter, so it does not describe the size of a combined result set, and it counts every post status the taxonomy is attached to."
-msgstr ""
-
 #: includes/abilities.php:1528
 msgid "Post ID. This is the value the \"customer\" and \"location\" filters take."
 msgstr ""
@@ -110,14 +106,6 @@ msgstr ""
 
 #: includes/abilities.php:1539
 msgid "Reference title."
-msgstr ""
-
-#: includes/abilities.php:1540
-msgid "Where this reference sends a visitor: the editor-supplied external URL when one is set, otherwise the permalink. Check \"redirects\" to tell the two apart."
-msgstr ""
-
-#: includes/abilities.php:1541
-msgid "True when an external URL is set. The reference page then answers every visitor with a 307 redirect instead of rendering, so no detail data was ever published for it."
 msgstr ""
 
 #: includes/abilities.php:1542
@@ -184,18 +172,6 @@ msgstr ""
 msgid "True when at least one list above was cut off at this site's reporting limit, so it is not the complete vocabulary."
 msgstr ""
 
-#: includes/abilities.php:1592
-msgid "Front-end archive URL for references, empty when the post type has none."
-msgstr ""
-
-#: includes/abilities.php:1595
-msgid "Site-level counts, not counts for any particular query. published = all published references; listed = those the public listing shows; the two hidden_* numbers are the difference and partition the remainder exactly."
-msgstr ""
-
-#: includes/abilities.php:1597
-msgid "Published references, regardless of the listing rule."
-msgstr ""
-
 #: includes/abilities.php:1598
 msgid "References the public listing shows."
 msgstr ""
@@ -240,10 +216,6 @@ msgstr ""
 msgid "Location post IDs to filter by, as returned by list-filters."
 msgstr ""
 
-#: includes/abilities.php:1656
-msgid "Free-text search over the reference TITLE only. It is WordPress core search, which reads post_title, post_excerpt and post_content — and this plugin holds the descriptive text in ACF fields with post_content empty, so a term appearing in the short description will NOT be found here, and an empty result is not evidence that nothing matches. To search those, filter by the axes that are indexed."
-msgstr ""
-
 #: includes/abilities.php:1660
 msgid "Page number, starting at 1."
 msgstr ""
@@ -278,10 +250,6 @@ msgstr ""
 
 #: includes/abilities.php:1688
 msgid "Number of pages available for these filters."
-msgstr ""
-
-#: includes/abilities.php:1689
-msgid "Front-end archive URL for references, empty when there is none."
 msgstr ""
 
 #: includes/abilities.php:1690
@@ -980,4 +948,57 @@ msgstr ""
 
 #: templates/single-reference_location.php:31
 msgid "Edit location"
+msgstr ""
+
+#: includes/abilities.php:1601
+msgid "Number of published references carrying this term across the whole site. NOT narrowed by any other filter, so it does not describe the size of a combined result set, and it includes expired and password-protected references, which query-references never returns."
+msgstr ""
+
+#: includes/abilities.php:1623
+msgid "Where this reference sends a visitor: the complete external URL when an editor has set one, otherwise the permalink. An expired reference always has its permalink here, which redirects to the archive. Check \"redirects\" to tell the two apart."
+msgstr ""
+
+#: includes/abilities.php:1624
+msgid "True when an external URL is set and the reference has not expired. The reference page then answers every visitor with a 307 redirect to that URL instead of rendering, so no detail data was ever published for it."
+msgstr ""
+
+#: includes/abilities.php:1675
+#: includes/abilities.php:1772
+msgid "Front-end archive URL for references, empty when there is none or when it is disabled in the plugin options."
+msgstr ""
+
+#: includes/abilities.php:1678
+msgid "Site-level counts, not counts for any particular query. published = all published references without a password; listed = those the public listing shows; the two hidden_* numbers are the difference and partition the remainder exactly."
+msgstr ""
+
+#: includes/abilities.php:1680
+msgid "Published references without a password, regardless of the listing rule. Password-protected references are in none of these numbers."
+msgstr ""
+
+#: includes/abilities.php:1739
+msgid "Free-text search over the title, the excerpt and the main content of a reference (WordPress core search). It does NOT read the ACF fields: a term that appears only in the short description, the customer or the location is not found, so an empty result is not evidence that nothing matches. For those, use the filters. get-reference does not return the main content, so a hit can come from text that no ability shows."
+msgstr ""
+
+#: includes/admin-pages.php:121
+msgid "Filter Names"
+msgstr ""
+
+#: includes/admin-pages.php:123
+msgid "What the two free filters stand for on your website, for example \"Industry\" or \"Technology\"."
+msgstr ""
+
+#: includes/admin-pages.php:167
+msgid "Heading on the reference page and label in the lists, unless a shortcode sets its own. Empty: \"Filter 1\" or \"Filter 2\"."
+msgstr ""
+
+#. translators: %s: name of the chosen term.
+#: includes/assets-enqueue.php:52
+#, php-format
+msgid "Filtered by %s. Click to change."
+msgstr ""
+
+#. translators: %s: number of references.
+#: includes/assets-enqueue.php:54
+#, php-format
+msgid "References found: %s"
 msgstr ""
