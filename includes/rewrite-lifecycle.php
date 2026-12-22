@@ -146,7 +146,10 @@ if ( ! function_exists( 'jpkcom_acfreferences_may_repair_rewrites' ) ) {
 			return false;
 		}
 
-		$attempt = (int) get_option( JPKCOM_ACFREFERENCES_FLUSH_ATTEMPT_OPTION, 0 );
+		// Out of the same query as the rules. get_option() asks the database again
+		// for an option that was missing then, and would find the attempt a parallel
+		// request has just stored, while this request still has the old rules.
+		$attempt = (int) ( wp_load_alloptions()[ JPKCOM_ACFREFERENCES_FLUSH_ATTEMPT_OPTION ] ?? 0 );
 		$elapsed = time() - $attempt;
 
 		// Negative: the clock was set back since.
