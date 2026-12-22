@@ -88,8 +88,8 @@ add_action( 'init', function(): void {
      * - show_filter: Which filters to show - CSV of numbers 0-2 (0=reference-type, 1=reference-filter-1, 2=reference-filter-2, default: "0")
      * - reset_button: Display reset all filters button ("true" or "false", default: "false")
      * - filter_title_0: Custom label for filter 0 (reference-type), defaults to "Reference Type"
-     * - filter_title_1: Custom label for filter 1 (reference-filter-1), defaults to "Filter 1"
-     * - filter_title_2: Custom label for filter 2 (reference-filter-2), defaults to "Filter 2"
+     * - filter_title_1: Custom label for filter 1 (reference-filter-1), defaults to the name in References > Options
+     * - filter_title_2: Custom label for filter 2 (reference-filter-2), defaults to the name in References > Options
      * - layout: Display layout - "list", "cards", or "images" (default: "list")
      *
      * Example usage:
@@ -102,6 +102,19 @@ add_action( 'init', function(): void {
      * @return string Rendered HTML output.
      */
     add_shortcode( 'jpkcom_acf_references_list', function( $atts ): string {
+
+        // The cards print the short description, and ACF runs the shortcodes in it.
+        // A list in there would print the same card again, without end.
+        static $rendering_cards = false;
+
+        // How often a list with the same attributes was printed in this request.
+        static $printed = [];
+
+        if ( $rendering_cards || ! function_exists( function: 'get_field' ) ) {
+
+            return '';
+
+        }
 
         $defaults = [
             'type'           => '',     // CSV of reference-type taxonomy term IDs
@@ -325,6 +338,9 @@ add_action( 'init', function(): void {
                 callback: function( $val ) { return $val >= 0; }
             );
 
+            // Each filter once: its button carries an ID.
+            $active_filters = array_unique( array: $active_filters );
+
             // Build filter data for each active filter
             foreach ( $active_filters as $filter_num ) {
 
@@ -345,7 +361,7 @@ add_action( 'init', function(): void {
                             'id'       => 'reference-filter-1',
                             'taxonomy' => 'reference-filter-1',
                             'field'    => 'reference_filter_1',
-                            'label'    => ! empty( $filter_title_1 ) ? $filter_title_1 : __( 'Filter 1', 'jpkcom-acf-references' ),
+                            'label'    => ! empty( $filter_title_1 ) ? $filter_title_1 : jpkcom_acf_references_filter_label( number: 1 ),
                         ];
                         break;
 
@@ -354,7 +370,7 @@ add_action( 'init', function(): void {
                             'id'       => 'reference-filter-2',
                             'taxonomy' => 'reference-filter-2',
                             'field'    => 'reference_filter_2',
-                            'label'    => ! empty( $filter_title_2 ) ? $filter_title_2 : __( 'Filter 2', 'jpkcom-acf-references' ),
+                            'label'    => ! empty( $filter_title_2 ) ? $filter_title_2 : jpkcom_acf_references_filter_label( number: 2 ),
                         ];
                         break;
                 }
@@ -380,6 +396,20 @@ add_action( 'init', function(): void {
 
         }
 
+        // The address bar keeps the chosen filter together with this ID, so the ID
+        // must be the same on every request: it follows from the attributes that
+        // differ from the defaults, plus a number for a second identical list.
+        $own_atts = array_filter( array: $atts, callback: static fn( $value, $key ): bool => $value !== ( $defaults[ $key ] ?? null ), mode: ARRAY_FILTER_USE_BOTH );
+        $list_id  = 'jpkcom-ref-list-' . hash( algo: 'crc32b', data: (string) wp_json_encode( $own_atts ) );
+
+        $printed[ $list_id ] = ( $printed[ $list_id ] ?? 0 ) + 1;
+
+        if ( $printed[ $list_id ] > 1 ) {
+
+            $list_id .= '-' . $printed[ $list_id ];
+
+        }
+
         // Prepare args for template
         $tpl_args = [
             'posts'        => $q->posts,
@@ -388,6 +418,7 @@ add_action( 'init', function(): void {
             'style'        => $style,
             'class'        => $class,
             'title'        => $title,
+            'list_id'      => $list_id,
             'show_filters' => $show_filters,
             'filter_data'  => $filter_data,
             'reset_button' => $reset_button,
@@ -403,7 +434,18 @@ add_action( 'init', function(): void {
 
             // Make variables available inside template
             extract( array: $tpl_args, flags: EXTR_SKIP );
-            include $path;
+
+            $rendering_cards = $layout === 'cards';
+
+            try {
+
+                include $path;
+
+            } finally {
+
+                $rendering_cards = false;
+
+            }
 
         } else {
 

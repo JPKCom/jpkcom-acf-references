@@ -11,6 +11,16 @@
     'use strict';
 
     /**
+     * Texts for screen readers, translated by includes/assets-enqueue.php.
+     * English where a theme has its own copy of that file.
+     */
+    const texts = Object.assign({
+        filterBy: 'Filter by %s',
+        filteredBy: 'Filtered by %s. Click to change.',
+        found: 'References found: %s'
+    }, window.jpkcomAcfReferencesFilter || {});
+
+    /**
      * Reference List Filter Controller
      */
     class ReferenceListFilter {
@@ -213,9 +223,9 @@
                 // Update aria-label
                 const defaultLabel = button.dataset.defaultLabel;
                 if (label === defaultLabel) {
-                    button.setAttribute('aria-label', `Filter by ${label}`);
+                    button.setAttribute('aria-label', texts.filterBy.replace('%s', () => label));
                 } else {
-                    button.setAttribute('aria-label', `Filtered by ${label}. Click to change.`);
+                    button.setAttribute('aria-label', texts.filteredBy.replace('%s', () => label));
                 }
             }
         }
@@ -378,11 +388,7 @@
                 this.container.appendChild(liveRegion);
             }
 
-            const message = visibleCount === 1
-                ? `${visibleCount} reference found`
-                : `${visibleCount} references found`;
-
-            liveRegion.textContent = message;
+            liveRegion.textContent = texts.found.replace('%s', () => visibleCount);
         }
 
         /**
@@ -416,23 +422,30 @@
             // Clear current filters
             this.activeFilters = {};
 
+            this.filterButtons.forEach(button => {
+                this.updateButtonLabel(button.dataset.filterId, button.dataset.defaultLabel);
+            });
+
             // Parse filter parameters
             const filterParams = parts[1].split(';');
 
             filterParams.forEach(param => {
                 const [filterId, valueStr] = param.split('=');
+                const termId = (valueStr || '').split(',')[0];
 
-                if (filterId && valueStr) {
-                    const [termId, termName] = valueStr.split(',');
+                // Only what this list offers, with its own name: the address can
+                // come from anywhere, and the name in it is only there to be read.
+                const option = Array.from(this.optionButtons).find(
+                    button => button.dataset.filterId === filterId && button.dataset.termId === termId
+                );
 
-                    if (termId && termName) {
-                        this.activeFilters[filterId] = {
-                            id: decodeURIComponent(termId),
-                            name: decodeURIComponent(termName)
-                        };
+                if (option) {
+                    this.activeFilters[filterId] = {
+                        id: termId,
+                        name: option.dataset.termName
+                    };
 
-                        this.updateButtonLabel(filterId, decodeURIComponent(termName));
-                    }
+                    this.updateButtonLabel(filterId, option.dataset.termName);
                 }
             });
 
@@ -459,10 +472,11 @@
                 } else {
                     window.location.hash = newHash;
                 }
-            } else {
-                // Clear hash if no filters active
+            } else if (window.location.hash.startsWith(`#!${this.listId}:`)) {
+                // Clear hash if no filters active, but keep the query string and
+                // what does not belong to this list
                 if (window.history.replaceState) {
-                    window.history.replaceState(null, '', window.location.pathname);
+                    window.history.replaceState(null, '', window.location.pathname + window.location.search);
                 } else {
                     window.location.hash = '';
                 }

@@ -40,6 +40,21 @@ add_action( 'wp_enqueue_scripts', function(): void {
         true // Load in footer
     );
 
+    // The script replaces the translated texts of the template, so it needs them too.
+    // One sentence for every number: languages have up to six plural forms.
+    wp_localize_script(
+        'jpkcom-acf-ref-list-filter',
+        'jpkcomAcfReferencesFilter',
+        [
+            /* translators: %s: name of a filter or of a term. */
+            'filterBy'   => __( 'Filter by %s', 'jpkcom-acf-references' ),
+            /* translators: %s: name of the chosen term. */
+            'filteredBy' => __( 'Filtered by %s. Click to change.', 'jpkcom-acf-references' ),
+            /* translators: %s: number of references. */
+            'found'      => __( 'References found: %s', 'jpkcom-acf-references' ),
+        ]
+    );
+
     // Enqueue gallery modal JavaScript on single reference pages
     if ( is_singular( 'reference' ) ) {
         wp_enqueue_script(

@@ -9,6 +9,7 @@
  * - string $style
  * - string $class
  * - string $title
+ * - string $list_id => ID of this list, the same on every request
  * - bool $show_filters => Whether to display filter buttons
  * - array $filter_data => Filter configuration data
  * - bool $reset_button => Whether to display reset all filters button
@@ -26,8 +27,8 @@ if ( ! isset( $posts ) || ! is_array( value: $posts ) ) {
 
 }
 
-// Generate unique ID for this list instance
-$list_id = 'reference-filter-' . uniqid();
+// An older copy of includes/shortcodes.php in a theme does not pass the ID.
+$list_id ??= wp_unique_id( 'jpkcom-ref-list-' );
 ?>
 
 <div class="jpkcom-acf-references--list<?php if ( ! empty( $class ) ) echo ' ' . esc_attr( $class ); ?>" id="<?php echo esc_attr( $list_id ); ?>" <?php if ( ! empty( $style ) ) echo 'style="' . esc_attr( $style ) . '"'; ?>>
@@ -40,9 +41,11 @@ $list_id = 'reference-filter-' . uniqid();
         <div class="jpkcom-acf-ref-filters mb-4" role="group" aria-label="<?php echo esc_attr__( 'Reference filters', 'jpkcom-acf-references' ); ?>">
             <div class="btn-group" role="group" aria-label="<?php echo esc_attr__( 'Filter button group', 'jpkcom-acf-references' ); ?>">
                 <?php foreach ( $filter_data as $filter ) : ?>
+                    <?php $button_id = $list_id . '-' . $filter['id'] . '-dropdown'; ?>
                     <div class="btn-group" role="group">
                         <button
                             type="button"
+                            id="<?php echo esc_attr( $button_id ); ?>"
                             class="btn btn-outline-primary dropdown-toggle jpkcom-acf-ref-filter-btn"
                             data-bs-toggle="dropdown"
                             aria-expanded="false"
@@ -54,7 +57,7 @@ $list_id = 'reference-filter-' . uniqid();
                         >
                             <span class="filter-label"><?php echo esc_html( $filter['label'] ); ?></span>
                         </button>
-                        <ul class="dropdown-menu" aria-labelledby="<?php echo esc_attr( $filter['id'] ); ?>-dropdown">
+                        <ul class="dropdown-menu" aria-labelledby="<?php echo esc_attr( $button_id ); ?>">
                             <li>
                                 <button
                                     class="dropdown-item jpkcom-acf-ref-filter-reset"

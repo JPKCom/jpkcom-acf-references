@@ -84,6 +84,11 @@ function __( string $text, string $domain = '' ): string {
 	return $text;
 }
 
+// The shortcode prints nothing without ACF.
+function get_field( string $name, mixed $id = false ): mixed {
+	return null;
+}
+
 require_once dirname( __DIR__ ) . '/includes/shortcodes.php';
 
 $pass = 0;
