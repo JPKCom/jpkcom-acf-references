@@ -11,6 +11,14 @@
  * Programmatic registration provides better performance and version control
  * compared to JSON-based field imports.
  *
+ * reference_customer_references and reference_location_references can be incomplete:
+ * since ACF 6.8.11 the other side of a two-way field is written only if the user may
+ * edit that post. Query reference_customer and reference_location instead, and do not
+ * switch the check off through acf/bidirectional/can_update_target.
+ *
+ * show_in_rest stays 0 on every group: ACF would add the values to the REST API,
+ * without the rules for expired, protected and unpublished entries.
+ *
  * @package JPKCom_ACF_References
  * @since   1.0.0
  */
