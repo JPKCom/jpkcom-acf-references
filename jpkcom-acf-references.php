@@ -162,6 +162,14 @@ require_once JPKCOM_ACFREFERENCES_PLUGIN_PATH . 'includes/unpublished-relations.
 
 
 /**
+ * Load the notice about an outdated ACF Pro
+ *
+ * @since 1.3.0
+ */
+require_once JPKCOM_ACFREFERENCES_PLUGIN_PATH . 'includes/acf-version-notice.php';
+
+
+/**
  * Load the shared reference data layer
  *
  * Holds the visibility rule and the projection of a reference into plain data.
