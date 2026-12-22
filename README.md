@@ -3,7 +3,7 @@
 **Plugin Name:** JPKCom ACF References  
 **Plugin URI:** https://github.com/JPKCom/jpkcom-acf-references  
 **Description:** Reference gallery with filter function plugin for ACF  
-**Version:** 1.2.5  
+**Version:** 1.3.0  
 **Author:** Jean Pierre Kolb <jpk@jpkc.com>  
 **Author URI:** https://www.jpkc.com/  
 **Contributors:** JPKCom  
@@ -13,7 +13,7 @@
 **Tested up to:** 7.2  
 **Requires PHP:** 8.3  
 **Network:** true  
-**Stable tag:** 1.2.5  
+**Stable tag:** 1.3.0  
 **License:** GPL-2.0-or-later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 **Text Domain:** jpkcom-acf-references  
@@ -563,7 +563,7 @@ removes them again, the plugin tries once a day.
 
 ## Changelog
 
-### 1.3.0 (unreleased)
+### 1.3.0
 * Security: the password of a password-protected reference now protects its fields and its images. Until now WordPress asked for the password only in place of the content: short description, gallery, customer, location, year and the featured image were shown to everybody, on the reference page as well as in the archive and in the lists, and a reference with an external address sent visitors there. Without the password a visitor now sees the title and the password form, and in lists the title and the date only. This also works in themes that have their own copies of the templates. Protected customers and locations hide their details in the same way. The image files themselves are not protected: their address opens them without a password, as for every uploaded file. If your site has password-protected references, please update
 * Changed: on the website editors and administrators need the password of a protected reference too, as for every other WordPress post. Nothing changes in the WordPress admin area
 * Changed: customers and locations that are not published no longer appear on the website. Until now a customer or location that was a draft, private, pending or scheduled was still shown on every reference linked to it. **If a customer or location is missing after the update, it is not published: open it and publish it.** The link is not lost, and nothing changes in the editor
