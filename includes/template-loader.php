@@ -205,6 +205,14 @@ if ( ! function_exists( function: 'jpkcom_acf_references_get_template_part' ) ) 
      */
     function jpkcom_acf_references_get_template_part( string $slug, string $name = '', array $args = [] ): void {
 
+        // A reference behind a password: its partials would only print empty labels.
+        // The password form comes from the single template, see password-protection.php.
+        if ( str_starts_with( haystack: $slug, needle: 'partials/reference/' ) && post_password_required() ) {
+
+            return;
+
+        }
+
         $template_name = $slug . ( $name ? '-' . $name : '' ) . '.php';
         $template_path = jpkcom_acf_references_locate_template( template_name: $template_name );
 

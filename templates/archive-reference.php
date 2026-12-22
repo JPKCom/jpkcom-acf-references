@@ -72,11 +72,13 @@ get_header();
                                 </div>
                                 <?php } ?>
 
+                                <?php if ( ! post_password_required() ) : ?>
                                 <p class="card-text">
                                     <a class="text-body text-decoration-none" href="<?php the_permalink(); ?>">
                                         <?php echo wp_kses_post( get_field( 'reference_short_description' ) ); ?>
                                     </a>
                                 </p>
+                                <?php endif; ?>
 
                             </div>
 

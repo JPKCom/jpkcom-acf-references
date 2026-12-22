@@ -142,6 +142,16 @@ function jpkcom_acfreferences_locate_file( string $filename ): ?string {
 
 
 /**
+ * Load the password protection of the reference fields
+ *
+ * Not overridable: the protection must not depend on which modules a theme replaces.
+ *
+ * @since 1.3.0
+ */
+require_once JPKCOM_ACFREFERENCES_PLUGIN_PATH . 'includes/password-protection.php';
+
+
+/**
  * Load the shared reference data layer
  *
  * Holds the visibility rule and the projection of a reference into plain data.
