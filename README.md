@@ -137,7 +137,7 @@ After its expiry date a reference is hidden from visitors. The date itself is th
 your website.
 
 - **Its page** redirects to the archive, also when the reference has an external address. Users who can edit it still see
-  the page.
+  the page; if it has an external address, only administrators do, and editors are sent to that address.
 - **It is left out of** the archive, the lists, the search of your website, the previous/next links on reference pages and
   the sitemaps of WordPress, Rank Math and Yoast SEO. Rank Math stores its sitemap; the plugin has the part with the
   references renewed once a day.
