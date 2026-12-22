@@ -69,6 +69,13 @@ the permalinks were saved by hand. Not new in 7.2.
   `alloptions` and `rewrite_rules` cache entries so they reload from the database. Without both
   fixes 31 of 40 requests fired in parallel right after the activation answered 404 (measured for
   `jpkcom-acf-references`); with them 0 of 40 for both CPT plugins, and 0 of 40 at 8 in parallel.
+- **Multisite repairs itself (since 1.3.0).** The activation hook runs on one site only, so after a network
+  activation every other site answered 404. On multisite `jpkcom_acfreferences_may_repair_rewrites()` compares
+  the stored rules with this site's own rule for a single `reference` (built by core, so it has the site's own
+  front: a new site inherits `blog/reference/…` from the main site) and asks for one flush through the flag above.
+  At most once a day (`jpkcom_acfreferences_flush_attempt`) plus once after each activation (network option
+  `jpkcom_acfreferences_activated`), because a site whose own code removes the rule would otherwise flush on every
+  request. Not in WP-CLI, where `--skip-plugins` would drop the rules of others. Single sites are unchanged.
 - **Deactivation** (`jpkcom_acfreferences_deactivate_rewrites()`) unregisters the plugin's taxonomies and post
   types (`jpkcom_acfreferences_rewrite_objects()`) before it flushes; they are still registered in that request, so a plain
   flush would write their rules again. Core and foreign objects stay.
@@ -76,6 +83,59 @@ the permalinks were saved by hand. Not new in 7.2.
   `includes/acf-post_types.php` and `includes/acf-taxonomies.php`). Measured after the fix on 7.2-RC6
   with WP-CLI 3.0.1 and 2.12: deactivate → 0 rules, 404; activate → 0 rules; first request → 200 and
   the rules are back.
+
+### Password-protected references, customers and locations (since 1.3.0)
+
+`includes/password-protection.php`, the same logic as in `jpkcom-acf-jobs`. **Its `CLAUDE.md` has the full reasoning;
+every change goes into both plugins.** In short:
+
+- Hidden on `acf/pre_format_value`, never where ACF loads: ACF writes the unformatted value back and would delete it.
+  The featured image is hidden on `post_thumbnail_id`.
+- On the website editors need the password too; in wp-admin, AJAX, REST and XML-RPC whoever can edit the post reads
+  without it, as do cron and WP-CLI. A hidden value is an empty value of the field's type.
+- **Different from jobs:** partials of a locked reference return silently, because `the_content()` in theme copies of
+  `single-reference.php` already prints the form. A template without `the_content()` gets it in the footer.
+- Not covered: unformatted reads, image files and the media list, terms in core's REST output.
+- Loaded directly, not replaceable by a theme. Tests: `tests/test-password-protection.php`.
+
+### Unpublished related posts (since 1.3.0)
+
+`includes/unpublished-relations.php`. The site owner decided it: a draft, private, pending, scheduled or trashed
+customer or location is not shown on the website, not even to editors or in a preview.
+
+- On `acf/format_value` only (5: drop unpublished IDs before ACF turns them into posts; 20: `[]` instead of
+  `false` for an empty list). **Never in a load or update hook:** what is hidden there is deleted by the next save.
+- Not on the screens of wp-admin; AJAX, `admin-post.php` and REST are filtered, they answer visitors too.
+- Works on every ACF version; do not replace it with ACF's own filters, which exist only since 6.8.11.
+- Loaded directly, not replaceable by a theme. Tests: `tests/test-unpublished-relations.php`.
+
+### ACF Pro: boundaries (since 1.3.0)
+
+- **Do not build on `reference_customer_references` and `reference_location_references`.** Since 6.8.11 ACF writes the other side of a two-way
+  relation only if the user may edit that post, so these lists can lack entries an author saved. Do not switch the
+  check off through `acf/bidirectional/can_update_target`: authors could change posts they may not edit.
+- **Keep `show_in_rest` at 0** for the field groups: the values would become public over REST and in ACF's own
+  abilities, without the rules for expired, protected and unpublished entries. Do not import `.ht.acf-json` on a live
+  site; the groups come from PHP. Whether ACF's abilities are on is the site's decision.
+- **No unprefixed functions:** `acf_get_field_label()` collided with ACF's own function (`tests/test-conventions.php`).
+- `includes/acf-version-notice.php` is the same function in both CPT plugins, so the notice appears once. It never
+  blocks anything.
+- `jpkcom_render_acf_fields()` must stay the same in `jpkcom-acf-jobs` and `jpkcom-acf-references`: with both active,
+  the copy of `jpkcom-acf-jobs` runs.
+
+### What visitors see of expired references and addresses (since 1.3.0)
+
+`includes/public-view.php`, loaded directly because replaceable modules and templates call it.
+
+- **Expired references** redirect to the archive (`template_redirect` 9, before `reference_url`) and are left out of the
+  site search, the previous/next links and the sitemaps of WordPress, Rank Math and Yoast SEO. REST still returns
+  them: the block editor needs it.
+- `jpkcom_acf_references_external_url()` resolves `reference_url` for the redirect and the abilities; `mailto:` and `tel:`
+  do not redirect. `jpkcom_acf_references_overview_url()` is the target of every overview link.
+- The names of the two free filters come from References > Options; without one they stay "Filter 1" and "Filter 2".
+- **List shortcode:** the list ID follows from the attributes (`jpkcom-ref-list-…`), so filters in the address survive a
+  reload; no list is rendered inside the cards layout, which printed itself without end.
+- **Abilities:** the queries set `has_password => false`; the lists on the website keep the title of a locked reference.
 
 ### Template System
 
@@ -86,7 +146,9 @@ Templates in `templates/` directory with debug versions in `debug-templates/` (l
 1. Child theme: `/wp-content/themes/your-child-theme/jpkcom-acf-references/`
 2. Parent theme: `/wp-content/themes/your-theme/jpkcom-acf-references/`
 3. MU plugin: `/wp-content/mu-plugins/jpkcom-acf-references-overrides/templates/`
-4. Plugin: `/wp-content/plugins/jpkcom-acf-references/templates/` (or `debug-templates/` if `WP_DEBUG`)
+4. Plugin: `/wp-content/plugins/jpkcom-acf-references/templates/`; with `WP_DEBUG` first `debug-templates/`, then `templates/`
+
+The embed view (`/embed/`) is left to WordPress. The `*_final_template` filter runs for single and archive pages too.
 
 Key templates:
 - `single-reference.php`, `single-reference_customer.php`, `single-reference_location.php`
@@ -748,14 +810,12 @@ Locations and Customers appear as sub-items under the References menu for better
 
 ### Archive Pages
 - `/references/` - Main reference archive with filtering
-- `/references/reference-type/{slug}/` - Filtered by type
-- `/reference-location/{slug}/` - Location-specific references
-- `/reference-customer/{slug}/` - Customer-specific references
+- `/reference-type/{slug}/` - Term archive of the theme
+- Customers and locations have no archive
 
 ### Single Pages
-- `/references/{slug}/` - Individual reference detail page
-- `/reference-location/{slug}/` - Location detail with related references
-- `/reference-customer/{slug}/` - Customer detail with related references
+- `/reference/{slug}/` - Individual reference detail page (`/references/{slug}/` redirects there)
+- `/reference_location/{slug}/`, `/reference_customer/{slug}/` - only for users who can edit them; visitors are redirected to the archive
 
 ### Shortcode Display
 Use shortcodes anywhere (posts, pages, widgets):
