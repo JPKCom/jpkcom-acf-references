@@ -396,7 +396,7 @@ function wp_safe_redirect( string $url, int $status = 302 ): never {
 
 // --- Load the plugin files ------------------------------------------------------
 
-foreach ( [ 'password-protection', 'helpers', 'redirects', 'template-loader', 'references-data', 'shortcodes' ] as $file ) {
+foreach ( [ 'password-protection', 'public-view', 'helpers', 'redirects', 'template-loader', 'references-data', 'shortcodes' ] as $file ) {
 	if ( is_file( "{$root}/includes/{$file}.php" ) ) {
 		require_once "{$root}/includes/{$file}.php";
 	}

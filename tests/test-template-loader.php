@@ -5,7 +5,8 @@
  * One process per mode, because WP_DEBUG is a constant. Red against 1.2.5: with
  * WP_DEBUG every partial and shortcode template is missing, the embed view gets
  * the full single template, and the *_final_template filter is skipped wherever
- * the plugin has a template of its own.
+ * the plugin has a template of its own. Without ACF, 1.2.5 ended every page of the
+ * plugin with a fatal error.
  *
  * Run with:
  *     php tests/test-template-loader.php
@@ -20,7 +21,7 @@ $mode = $argv[1] ?? '';
 
 if ( $mode === '' ) {
 	$failed = 0;
-	foreach ( [ 'live', 'debug' ] as $child ) {
+	foreach ( [ 'live', 'debug', 'without-acf' ] as $child ) {
 		echo "\n=== {$child} ===\n";
 		passthru( escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __FILE__ ) . ' ' . $child, $code );
 		$failed += $code === 0 ? 0 : 1;
@@ -87,6 +88,13 @@ function trailingslashit( string $path ): string {
 	return rtrim( $path, '/' ) . '/';
 }
 
+// The templates call ACF throughout.
+if ( $mode !== 'without-acf' ) {
+	function get_field( string $name, mixed $id = false ): mixed {
+		return null;
+	}
+}
+
 require_once "{$root}/includes/template-loader.php";
 
 /** The template of a page, relative to the plugin. */
@@ -95,6 +103,15 @@ function template( array $page, ?callable $final = null ): string {
 	$GLOBALS['final'] = $final;
 	$file             = jpkcom_acf_references_template_include( template: 'theme/index.php' );
 	return str_replace( [ $GLOBALS['root'] . '/', '//' ], [ '', '/' ], $file );
+}
+
+if ( $mode === 'without-acf' ) {
+	foreach ( [ 'reference', 'reference_customer', 'reference_location' ] as $type ) {
+		chk( "single {$type}: the theme's template", template( [ 'single' => $type ] ) === 'theme/index.php', template( [ 'single' => $type ] ) );
+	}
+	chk( "archive: the theme's template", template( [ 'archive' => 'reference' ] ) === 'theme/index.php' );
+	printf( "\n  %d passed, %d failed\n", $pass, $fail );
+	exit( $fail > 0 ? 1 : 0 );
 }
 
 $folder = $mode === 'debug' ? 'debug-templates' : 'templates';

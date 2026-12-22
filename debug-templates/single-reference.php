@@ -40,7 +40,9 @@ if ( have_posts() ) :
                 }
             ?>
 
-            <p><a href="<?php echo esc_url( get_post_type_archive_link( 'reference' ) ); ?>" class="btn btn-primary">&larr; <?php echo esc_html__( 'Back to overview', 'jpkcom-acf-references' ); ?></a></p>
+            <?php if ( jpkcom_acf_references_overview_url() !== '' ) : ?>
+            <p><a href="<?php echo esc_url( jpkcom_acf_references_overview_url() ); ?>" class="btn btn-primary">&larr; <?php echo esc_html__( 'Back to overview', 'jpkcom-acf-references' ); ?></a></p>
+            <?php endif; ?>
         </div>
     </div>
 </div>

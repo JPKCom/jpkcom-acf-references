@@ -3,9 +3,9 @@
  * Redirect and access control functions
  *
  * Handles three types of redirects:
- * 1. Reference URL redirects (external reference URLs)
- * 2. Location/Customer access control (non-editors can't view directly)
- * 3. Expired reference redirects (redirect to archive if reference expired)
+ * 1. Expired reference redirects (redirect to archive if reference expired)
+ * 2. Reference URL redirects (external reference URLs)
+ * 3. Location/Customer access control (non-editors can't view directly)
  *
  * @package   JPKCom_ACF_References
  * @since     1.0.0
@@ -56,17 +56,10 @@ add_action( 'template_redirect', function(): void {
 
         }
 
-        $reference_url = get_field( 'reference_url', $post->ID );
+        // Without ACF there are no fields, and no redirect.
+        $redirect_url = function_exists( function: 'get_field' ) ? jpkcom_acf_references_external_url( link: get_field( 'reference_url', $post->ID ) ) : '';
 
-        if ( is_array( value: $reference_url ) && ! empty( $reference_url['url'] ) ) {
-
-            $redirect_url = $reference_url['url'];
-
-            if ( strpos( haystack: $redirect_url, needle: home_url() ) === false && strpos( haystack: $redirect_url, needle: '://' ) === false ) {
-
-                $redirect_url = home_url( $redirect_url );
-
-            }
+        if ( $redirect_url !== '' ) {
 
             if ( defined( constant_name: 'WP_DEBUG' ) && WP_DEBUG ) {
 
@@ -125,7 +118,11 @@ add_action( 'template_redirect', function(): void {
  * Checks reference_expiry_date ACF field and redirects to reference archive if expired.
  * Editors can still view expired references. Uses 307 (Temporary Redirect) status.
  *
+ * Priority 9, before the redirect to reference_url: an expired reference must not
+ * send visitors to its external address any more.
+ *
  * @since 1.0.0
+ * @since 1.3.0 Runs before the redirect to reference_url.
  * @return void
  */
 add_action( 'template_redirect', function(): void {
@@ -146,7 +143,10 @@ add_action( 'template_redirect', function(): void {
 
         }
 
-        $expiry_date = get_field( 'reference_expiry_date', $post->ID );
+        // Without ACF the stored date is read directly: expired stays expired.
+        $expiry_date = function_exists( function: 'get_field' )
+            ? get_field( 'reference_expiry_date', $post->ID )
+            : jpkcom_acf_references_normalise_date( raw: get_post_meta( $post->ID, 'reference_expiry_date', true ) );
 
         if ( empty( $expiry_date ) ) {
 
@@ -169,7 +169,7 @@ add_action( 'template_redirect', function(): void {
 
     }
 
-});
+}, 9 );
 
 
 /**

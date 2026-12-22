@@ -162,6 +162,16 @@ require_once JPKCOM_ACFREFERENCES_PLUGIN_PATH . 'includes/unpublished-relations.
 
 
 /**
+ * Leave expired references out of sitemaps, search and links; shared address rules
+ *
+ * Not overridable: templates and modules that a theme replaces rely on it.
+ *
+ * @since 1.3.0
+ */
+require_once JPKCOM_ACFREFERENCES_PLUGIN_PATH . 'includes/public-view.php';
+
+
+/**
  * Load the notice about an outdated ACF Pro
  *
  * @since 1.3.0

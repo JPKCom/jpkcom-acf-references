@@ -9,10 +9,14 @@ defined( constant_name: 'ABSPATH' ) || exit;
 
 <nav aria-label="<?php echo esc_html__( 'Reference page navigation', 'jpkcom-acf-references' ); ?>">
     <ul class="pagination justify-content-center flex-wrap gap-0 row-gap-2">
-        <li class="page-item">
-            <a href="<?php echo esc_url( get_post_type_archive_link( 'reference' ) ); ?>" class="page-link">&larr; <?php echo esc_html__( 'Back to overview', 'jpkcom-acf-references' ); ?></a>
-        </li>
         <?php
+        $overview_url = jpkcom_acf_references_overview_url();
+        if ( $overview_url !== '' ) : ?>
+        <li class="page-item">
+            <a href="<?php echo esc_url( $overview_url ); ?>" class="page-link">&larr; <?php echo esc_html__( 'Back to overview', 'jpkcom-acf-references' ); ?></a>
+        </li>
+        <?php endif;
+
         $prev_post = get_previous_post();
         if ( $prev_post ) : ?>
         <li class="page-item">

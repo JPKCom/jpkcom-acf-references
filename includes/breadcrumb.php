@@ -44,7 +44,7 @@ if ( ! function_exists( function: 'jpkcom_acf_references_breadcrumb' ) ) {
 
         if ( is_singular( 'reference' ) ) {
 
-            $archive_link = get_post_type_archive_link( 'reference' );
+            $archive_link = jpkcom_acf_references_overview_url();
 
             if ( $archive_link ) {
 

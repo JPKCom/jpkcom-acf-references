@@ -91,6 +91,7 @@ function jpkcom_acf_references_locate_template( string $template_name ): string|
  * Intercepts WordPress template_include filter and loads custom templates
  * for reference, reference_customer, and reference_location post types (single and archive views).
  * The embed view (/embed/) stays with WordPress, which has its own template for it.
+ * So does everything while ACF is not active: the plugin's templates need its fields.
  *
  * @since 1.0.0
  *
@@ -99,7 +100,7 @@ function jpkcom_acf_references_locate_template( string $template_name ): string|
  */
 function jpkcom_acf_references_template_include( string $template ): string {
 
-    if ( is_embed() ) {
+    if ( is_embed() || ! function_exists( function: 'get_field' ) ) {
 
         return $template;
 
@@ -182,6 +183,12 @@ if ( ! function_exists( function: 'jpkcom_acf_references_get_template_part' ) ) 
      * @return void
      */
     function jpkcom_acf_references_get_template_part( string $slug, string $name = '', array $args = [] ): void {
+
+        if ( ! function_exists( function: 'get_field' ) ) {
+
+            return;
+
+        }
 
         // A reference behind a password: its partials would only print empty labels.
         // The password form comes from the single template, see password-protection.php.
