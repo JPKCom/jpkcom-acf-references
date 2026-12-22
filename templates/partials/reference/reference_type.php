@@ -30,7 +30,7 @@ defined( constant_name: 'ABSPATH' ) || exit;
 
             } elseif ( is_string( value: $attr ) ) {
 
-                $term = get_term_by( 'name', $attr, 'reference_type' );
+                $term = get_term_by( 'name', $attr, 'reference-type' );
 
             } else {
 
@@ -68,7 +68,7 @@ defined( constant_name: 'ABSPATH' ) || exit;
 
     if ( $reference_filter_1 ) {
 
-        echo '<h3 class="fs-4">' . __( 'Filter 1', 'jpkcom-acf-references' ) . '</h3>';
+        echo '<h3 class="fs-4">' . esc_html( jpkcom_acf_references_filter_label( number: 1 ) ) . '</h3>';
 
         echo '<dl>';
 
@@ -123,7 +123,7 @@ defined( constant_name: 'ABSPATH' ) || exit;
 
     if ( $reference_filter_2 ) {
 
-        echo '<h3 class="fs-4">' . __( 'Filter 2', 'jpkcom-acf-references' ) . '</h3>';
+        echo '<h3 class="fs-4">' . esc_html( jpkcom_acf_references_filter_label( number: 2 ) ) . '</h3>';
 
         echo '<dl>';
 

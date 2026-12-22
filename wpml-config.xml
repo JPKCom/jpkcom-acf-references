@@ -64,4 +64,8 @@
     <custom-field action="copy-once">_reference_location_references</custom-field>
 
   </custom-fields>
+  <admin-texts>
+    <key name="jpkcom_acf_ref_filter_label_1" />
+    <key name="jpkcom_acf_ref_filter_label_2" />
+  </admin-texts>
 </wpml-config>

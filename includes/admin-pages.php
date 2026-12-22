@@ -73,6 +73,20 @@ add_action( 'admin_init', function(): void {
         ]
     );
 
+    foreach ( [ 1, 2 ] as $number ) {
+
+        register_setting(
+            'jpkcom_acf_ref_options',
+            "jpkcom_acf_ref_filter_label_{$number}",
+            [
+                'type' => 'string',
+                'default' => '',
+                'sanitize_callback' => 'sanitize_text_field',
+            ]
+        );
+
+    }
+
     // Add settings section
     add_settings_section(
         'jpkcom_acf_ref_archive_section',
@@ -101,7 +115,59 @@ add_action( 'admin_init', function(): void {
         'jpkcom_acf_ref_archive_section'
     );
 
+    // Names of the two free filters
+    add_settings_section(
+        'jpkcom_acf_ref_filter_section',
+        __( 'Filter Names', 'jpkcom-acf-references' ),
+        function() {
+            echo '<p>' . esc_html__( 'What the two free filters stand for on your website, for example "Industry" or "Technology".', 'jpkcom-acf-references' ) . '</p>';
+        },
+        'jpkcom-acf-ref-options'
+    );
+
+    add_settings_field(
+        'jpkcom_acf_ref_filter_label_1',
+        __( 'Filter 1', 'jpkcom-acf-references' ),
+        'jpkcom_acf_references_filter_label_field',
+        'jpkcom-acf-ref-options',
+        'jpkcom_acf_ref_filter_section',
+        [ 'label_for' => 'jpkcom_acf_ref_filter_label_1' ]
+    );
+
+    add_settings_field(
+        'jpkcom_acf_ref_filter_label_2',
+        __( 'Filter 2', 'jpkcom-acf-references' ),
+        'jpkcom_acf_references_filter_label_field',
+        'jpkcom-acf-ref-options',
+        'jpkcom_acf_ref_filter_section',
+        [ 'label_for' => 'jpkcom_acf_ref_filter_label_2' ]
+    );
+
 } );
+
+/**
+ * Render the field for the name of a filter
+ *
+ * @since 1.3.0
+ *
+ * @param array $args The option name in label_for.
+ * @return void
+ */
+function jpkcom_acf_references_filter_label_field( array $args ): void {
+    $name = $args['label_for'];
+    ?>
+    <input
+        type="text"
+        id="<?php echo esc_attr( $name ); ?>"
+        name="<?php echo esc_attr( $name ); ?>"
+        value="<?php echo esc_attr( get_option( $name, '' ) ); ?>"
+        class="regular-text"
+    >
+    <p class="description">
+        <?php echo esc_html__( 'Heading on the reference page and label in the lists, unless a shortcode sets its own. Empty: "Filter 1" or "Filter 2".', 'jpkcom-acf-references' ); ?>
+    </p>
+    <?php
+}
 
 /**
  * Render disable archive checkbox field
@@ -275,10 +341,10 @@ function jpkcom_acf_references_shortcodes_page(): void {
                             <input type="text" id="sg_filter_title_0" name="filter_title_0" placeholder="<?php echo esc_attr__( 'Reference Type', 'jpkcom-acf-references' ); ?>" class="regular-text"><br>
                             <label class="description"><?php echo esc_html__( 'Label for Reference Type filter', 'jpkcom-acf-references' ); ?></label><br><br>
 
-                            <input type="text" id="sg_filter_title_1" name="filter_title_1" placeholder="<?php echo esc_attr__( 'Filter 1', 'jpkcom-acf-references' ); ?>" class="regular-text"><br>
+                            <input type="text" id="sg_filter_title_1" name="filter_title_1" placeholder="<?php echo esc_attr( jpkcom_acf_references_filter_label( number: 1 ) ); ?>" class="regular-text"><br>
                             <label class="description"><?php echo esc_html__( 'Label for Filter 1', 'jpkcom-acf-references' ); ?></label><br><br>
 
-                            <input type="text" id="sg_filter_title_2" name="filter_title_2" placeholder="<?php echo esc_attr__( 'Filter 2', 'jpkcom-acf-references' ); ?>" class="regular-text"><br>
+                            <input type="text" id="sg_filter_title_2" name="filter_title_2" placeholder="<?php echo esc_attr( jpkcom_acf_references_filter_label( number: 2 ) ); ?>" class="regular-text"><br>
                             <label class="description"><?php echo esc_html__( 'Label for Filter 2', 'jpkcom-acf-references' ); ?></label>
                         </td>
                     </tr>
