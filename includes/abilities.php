@@ -785,6 +785,7 @@ if ( ! function_exists( function: 'jpkcom_acf_references_ability_related_vocabul
 			[
 				'post_type'        => $post_type,
 				'post_status'      => 'publish',
+				'has_password'     => false,
 				'posts_per_page'   => JPKCOM_ACFREFERENCES_ABILITY_VOCABULARY_LIMIT + 1,
 				'orderby'          => 'title',
 				'order'            => 'ASC',
@@ -872,14 +873,23 @@ if ( ! function_exists( function: 'jpkcom_acf_references_ability_visibility_coun
 	 *   hidden_expired          = ( published + featured row ) - listed
 	 *   hidden_missing_featured = published - ( published + featured row )
 	 *
+	 * Password-protected references are in none of the numbers. All three come from
+	 * the same kind of query: wp_count_posts() would add them to `published` only,
+	 * and hidden_missing_featured would report them as missing the featured row.
+	 *
 	 * @since 1.2.0
 	 *
 	 * @return array<string, int> Counts.
 	 */
 	function jpkcom_acf_references_ability_visibility_counts(): array {
 
-		$counts    = wp_count_posts( 'reference' );
-		$published = isset( $counts->publish ) ? (int) $counts->publish : 0;
+		$published = jpkcom_acf_references_ability_count_query(
+			[
+				'post_type'    => 'reference',
+				'post_status'  => 'publish',
+				'has_password' => false,
+			]
+		);
 
 		$listed = jpkcom_acf_references_ability_count_query(
 			jpkcom_acf_references_build_reference_query_args()
@@ -891,9 +901,10 @@ if ( ! function_exists( function: 'jpkcom_acf_references_ability_visibility_coun
 		// number cannot be read off the listing query and needs one of its own.
 		$with_featured = jpkcom_acf_references_ability_count_query(
 			[
-				'post_type'   => 'reference',
-				'post_status' => 'publish',
-				'meta_query'  => [
+				'post_type'    => 'reference',
+				'post_status'  => 'publish',
+				'has_password' => false,
+				'meta_query'   => [
 					[
 						'key'     => 'reference_featured',
 						'compare' => 'EXISTS',
@@ -919,11 +930,19 @@ if ( ! function_exists( function: 'jpkcom_acf_references_ability_archive_url' ) 
 	/**
 	 * The reference archive URL, or an empty string when there is none.
 	 *
+	 * A disabled archive redirects everybody away, so it counts as none.
+	 *
 	 * @since 1.2.0
 	 *
 	 * @return string Archive URL.
 	 */
 	function jpkcom_acf_references_ability_archive_url(): string {
+
+		if ( get_option( 'jpkcom_acf_ref_disable_archive', false ) ) {
+
+			return '';
+
+		}
 
 		$url = get_post_type_archive_link( post_type: 'reference' );
 
@@ -1219,9 +1238,10 @@ if ( ! function_exists( function: 'jpkcom_acf_references_ability_query_reference
 
 			foreach ( $requested[ $axis ] as $id ) {
 
-				$post = get_post( $id );
-
-				if ( ! $post instanceof WP_Post || $post->post_status !== 'publish' ) {
+				// Exactly what list-filters offers: the right post type, published and
+				// without a password. Anything else gets the same answer as an ID that
+				// does not exist.
+				if ( get_post_type( $id ) !== $meta_key || jpkcom_acf_references_normalise_related( $id ) === [] ) {
 
 					$unknown[ $axis ][] = $id;
 
@@ -1578,7 +1598,7 @@ if ( ! function_exists( function: 'jpkcom_acf_references_get_ability_definitions
 				],
 				'count' => [
 					'type'        => 'integer',
-					'description' => __( 'Number of posts carrying this term across the whole site. NOT narrowed by any other filter, so it does not describe the size of a combined result set, and it counts every post status the taxonomy is attached to.', 'jpkcom-acf-references' ),
+					'description' => __( 'Number of published references carrying this term across the whole site. NOT narrowed by any other filter, so it does not describe the size of a combined result set, and it includes expired and password-protected references, which query-references never returns.', 'jpkcom-acf-references' ),
 				],
 			],
 		];
@@ -1600,8 +1620,8 @@ if ( ! function_exists( function: 'jpkcom_acf_references_get_ability_definitions
 		$reference_schema = [
 			'id'        => [ 'type' => 'integer', 'description' => __( 'Reference post ID. Pass this to jpkcom-acf-references/get-reference.', 'jpkcom-acf-references' ) ],
 			'title'     => [ 'type' => 'string', 'description' => __( 'Reference title.', 'jpkcom-acf-references' ) ],
-			'url'       => [ 'type' => 'string', 'description' => __( 'Where this reference sends a visitor: the editor-supplied external URL when one is set, otherwise the permalink. Check "redirects" to tell the two apart.', 'jpkcom-acf-references' ) ],
-			'redirects' => [ 'type' => 'boolean', 'description' => __( 'True when an external URL is set. The reference page then answers every visitor with a 307 redirect instead of rendering, so no detail data was ever published for it.', 'jpkcom-acf-references' ) ],
+			'url'       => [ 'type' => 'string', 'description' => __( 'Where this reference sends a visitor: the complete external URL when an editor has set one, otherwise the permalink. An expired reference always has its permalink here, which redirects to the archive. Check "redirects" to tell the two apart.', 'jpkcom-acf-references' ) ],
+			'redirects' => [ 'type' => 'boolean', 'description' => __( 'True when an external URL is set and the reference has not expired. The reference page then answers every visitor with a 307 redirect to that URL instead of rendering, so no detail data was ever published for it.', 'jpkcom-acf-references' ) ],
 			'date'      => [ 'type' => 'string', 'description' => __( 'Publication date in ISO 8601, UTC.', 'jpkcom-acf-references' ) ],
 			'year'      => [ 'type' => 'string', 'description' => __( 'Project year as stored, empty when unset.', 'jpkcom-acf-references' ) ],
 			'expired'   => [ 'type' => 'boolean', 'description' => __( 'True when the stored expiry date lies before today in the site timezone.', 'jpkcom-acf-references' ) ],
@@ -1652,12 +1672,12 @@ if ( ! function_exists( function: 'jpkcom_acf_references_get_ability_definitions
 						'customers'            => [ 'type' => 'array', 'items' => $related_schema, 'description' => __( 'Published customers, as accepted by the "customer" filter.', 'jpkcom-acf-references' ) ],
 						'locations'            => [ 'type' => 'array', 'items' => $related_schema, 'description' => __( 'Published locations, as accepted by the "location" filter.', 'jpkcom-acf-references' ) ],
 						'vocabulary_truncated' => [ 'type' => 'boolean', 'description' => __( 'True when at least one list above was cut off at this site\'s reporting limit, so it is not the complete vocabulary.', 'jpkcom-acf-references' ) ],
-						'archive_url'          => [ 'type' => 'string', 'description' => __( 'Front-end archive URL for references, empty when the post type has none.', 'jpkcom-acf-references' ) ],
+						'archive_url'          => [ 'type' => 'string', 'description' => __( 'Front-end archive URL for references, empty when there is none or when it is disabled in the plugin options.', 'jpkcom-acf-references' ) ],
 						'visibility'           => [
 							'type'        => 'object',
-							'description' => __( 'Site-level counts, not counts for any particular query. published = all published references; listed = those the public listing shows; the two hidden_* numbers are the difference and partition the remainder exactly.', 'jpkcom-acf-references' ),
+							'description' => __( 'Site-level counts, not counts for any particular query. published = all published references without a password; listed = those the public listing shows; the two hidden_* numbers are the difference and partition the remainder exactly.', 'jpkcom-acf-references' ),
 							'properties'  => [
-								'published'               => [ 'type' => 'integer', 'description' => __( 'Published references, regardless of the listing rule.', 'jpkcom-acf-references' ) ],
+								'published'               => [ 'type' => 'integer', 'description' => __( 'Published references without a password, regardless of the listing rule. Password-protected references are in none of these numbers.', 'jpkcom-acf-references' ) ],
 								'listed'                  => [ 'type' => 'integer', 'description' => __( 'References the public listing shows.', 'jpkcom-acf-references' ) ],
 								'hidden_expired'          => [ 'type' => 'integer', 'description' => __( 'Excluded because their expiry date has passed.', 'jpkcom-acf-references' ) ],
 								'hidden_missing_featured' => [ 'type' => 'integer', 'description' => __( 'Excluded because they carry no reference_featured meta row at all. The row\'s value is irrelevant; a stored 0 is listed, a missing row is not.', 'jpkcom-acf-references' ) ],
@@ -1716,7 +1736,7 @@ if ( ! function_exists( function: 'jpkcom_acf_references_get_ability_definitions
 						],
 						'search'   => [
 							'type'        => 'string',
-							'description' => __( 'Free-text search over the reference TITLE only. It is WordPress core search, which reads post_title, post_excerpt and post_content — and this plugin holds the descriptive text in ACF fields with post_content empty, so a term appearing in the short description will NOT be found here, and an empty result is not evidence that nothing matches. To search those, filter by the axes that are indexed.', 'jpkcom-acf-references' ),
+							'description' => __( 'Free-text search over the title, the excerpt and the main content of a reference (WordPress core search). It does NOT read the ACF fields: a term that appears only in the short description, the customer or the location is not found, so an empty result is not evidence that nothing matches. For those, use the filters. get-reference does not return the main content, so a hit can come from text that no ability shows.', 'jpkcom-acf-references' ),
 						],
 						'page'     => [
 							'type'        => 'integer',
@@ -1749,7 +1769,7 @@ if ( ! function_exists( function: 'jpkcom_acf_references_get_ability_definitions
 						'page'             => [ 'type' => 'integer', 'description' => __( 'The page that was returned.', 'jpkcom-acf-references' ) ],
 						'per_page'         => [ 'type' => 'integer', 'description' => __( 'The page size that was applied after clamping.', 'jpkcom-acf-references' ) ],
 						'total_pages'      => [ 'type' => 'integer', 'description' => __( 'Number of pages available for these filters.', 'jpkcom-acf-references' ) ],
-						'archive_url'      => [ 'type' => 'string', 'description' => __( 'Front-end archive URL for references, empty when there is none.', 'jpkcom-acf-references' ) ],
+						'archive_url'      => [ 'type' => 'string', 'description' => __( 'Front-end archive URL for references, empty when there is none or when it is disabled in the plugin options.', 'jpkcom-acf-references' ) ],
 						'language'         => [ 'type' => 'string', 'description' => __( 'Locale this answer was read in.', 'jpkcom-acf-references' ) ],
 						'references'       => [ 'type' => 'array', 'items' => [ 'type' => 'object', 'properties' => $reference_schema ], 'description' => __( 'The matching references for the requested page.', 'jpkcom-acf-references' ) ],
 						'unreadable_total' => [ 'type' => 'integer', 'description' => __( 'How many records on this page were dropped because their stored data could not be read. Normally 0; a non-zero value means the page holds fewer records than per_page for a site-side reason.', 'jpkcom-acf-references' ) ],

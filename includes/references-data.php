@@ -49,12 +49,18 @@ if ( ! function_exists( function: 'jpkcom_acf_references_build_reference_query_a
 	 *    which is why the number of references carrying the row cannot be read off
 	 *    this query and needs one of its own.
 	 *
+	 * Password-protected references are left out, unlike in the list shortcode, which
+	 * shows their titles. The abilities return nothing about them, and a query that
+	 * matched them would tell by its counts what they contain: main content through
+	 * the search, customer and location through the filters.
+	 *
 	 * `current_time( 'Y-m-d' )` and not `date()`: WordPress sets the PHP timezone
 	 * to UTC in wp-settings.php, so `date()` returns the UTC date and an expired
 	 * reference would stay visible for the length of the site's offset past local
 	 * midnight.
 	 *
 	 * @since 1.2.0
+	 * @since 1.3.0 Leaves out password-protected references.
 	 *
 	 * @param array<string, mixed> $args Arguments merged over the base rule.
 	 * @return array<string, mixed> WP_Query arguments.
@@ -62,14 +68,15 @@ if ( ! function_exists( function: 'jpkcom_acf_references_build_reference_query_a
 	function jpkcom_acf_references_build_reference_query_args( array $args = [] ): array {
 
 		$base = [
-			'post_type'   => 'reference',
-			'post_status' => 'publish',
-			'meta_key'    => 'reference_featured',
-			'orderby'     => [
+			'post_type'    => 'reference',
+			'post_status'  => 'publish',
+			'has_password' => false,
+			'meta_key'     => 'reference_featured',
+			'orderby'      => [
 				'meta_value_num' => 'DESC',
 				'date'           => 'DESC',
 			],
-			'meta_query'  => [
+			'meta_query'   => [
 				'relation' => 'AND',
 				[
 					'key'     => 'reference_featured',
@@ -99,7 +106,7 @@ if ( ! function_exists( function: 'jpkcom_acf_references_build_reference_query_a
 		// A caller may extend the rule but never replace what defines it. The four
 		// keys below are the rule; everything else — paging, ordering direction,
 		// fields — is the caller's business.
-		$protected = [ 'post_type', 'post_status', 'meta_query' ];
+		$protected = [ 'post_type', 'post_status', 'has_password', 'meta_query' ];
 
 		foreach ( $protected as $key ) {
 
@@ -463,9 +470,9 @@ if ( ! function_exists( function: 'jpkcom_acf_references_get_reference_data' ) )
 	 * purpose, so the ability above cannot be used to probe which IDs exist.
 	 *
 	 * `$full` adds the detail block. It is emitted ONLY for a reference whose
-	 * detail page would actually render for an anonymous visitor: an external
-	 * reference URL 307s every visitor away (redirects.php:59-77) and an expired
-	 * reference 307s to the archive (redirects.php:149-206). For those the
+	 * detail page would actually render for an anonymous visitor: an expired
+	 * reference 307s to the archive and an external reference URL 307s every
+	 * visitor away, in this order (redirects.php). For those the
 	 * address, the gallery and the description have no public render path at all,
 	 * so publishing them here would publish what the site never showed.
 	 *
@@ -499,23 +506,6 @@ if ( ! function_exists( function: 'jpkcom_acf_references_get_reference_data' ) )
 
 		$today = current_time( type: 'Y-m-d' );
 
-		// Read formatted, so this mirrors includes/redirects.php, which decides its
-		// 307 from exactly this shape. ACF returns '' or false for an unset link
-		// field, never null, so ?? does not catch it.
-		$reference_url = get_field( 'reference_url', $post_id, true );
-
-		// ! empty(), byte for byte the test redirects.php:61 applies, and NOT a
-		// trim(): "   " is not empty, so the site really does 307 a visitor to it.
-		$external_url = '';
-		$redirects    = false;
-
-		if ( is_array( value: $reference_url ) && ! empty( $reference_url['url'] ) ) {
-
-			$redirects    = true;
-			$external_url = esc_url_raw( url: (string) $reference_url['url'] );
-
-		}
-
 		$expiry_date = jpkcom_acf_references_normalise_date( get_field( 'reference_expiry_date', $post_id, true ) );
 		$raw_expiry  = get_field( 'reference_expiry_date', $post_id, true );
 
@@ -525,10 +515,15 @@ if ( ! function_exists( function: 'jpkcom_acf_references_get_reference_data' ) )
 		$expiry_unreadable = $expiry_date === null && is_string( value: $raw_expiry ) && trim( string: $raw_expiry ) !== '';
 		$is_expired        = $expiry_date !== null && $expiry_date < $today;
 
+		// The same function and the same order as includes/redirects.php: the page of
+		// an expired reference goes to the archive, whatever its external address is.
+		$external_url = jpkcom_acf_references_external_url( link: get_field( 'reference_url', $post_id, true ) );
+		$redirects    = $external_url !== '' && ! $is_expired;
+
 		$data = [
 			'id'                => (int) $post->ID,
 			'title'             => (string) get_the_title( $post ),
-			'url'               => $redirects ? $external_url : (string) get_permalink( $post ),
+			'url'               => $redirects ? esc_url_raw( url: $external_url ) : (string) get_permalink( $post ),
 			'redirects'         => $redirects,
 			'date'              => (string) get_post_time( 'c', true, $post ),
 			'year'              => jpkcom_acf_references_plain_text( get_field( 'reference_year', $post_id, false ) ),
